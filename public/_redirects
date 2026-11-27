@@ -1,0 +1,10 @@
+/api/commande    /.netlify/functions/creer-commande    200
+/api/facture/*    /.netlify/functions/facture/:splat    200
+/api/cuisine/*    /.netlify/functions/cuisine/:splat    200
+/api/paiement/*    /.netlify/functions/paiement/:splat    200
+/api/admin/*    /.netlify/functions/admin/:splat    200
+/api/carte    /.netlify/functions/carte    200
+/api/avis    /.netlify/functions/avis    200
+/api/service    /.netlify/functions/service    200
+/api/service/*    /.netlify/functions/service/:splat    200
+/*    /index.html   200

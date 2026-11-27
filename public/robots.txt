@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /cuisine
+Disallow: /admin
+Disallow: /paiement
+Disallow: /facture
+Disallow: /suivi
+Disallow: /api/
+
+Sitemap: https://gamaus.fr/sitemap.xml

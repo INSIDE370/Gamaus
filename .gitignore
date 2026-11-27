@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.commandes
+.admin
+.service
+.donnees
+
+# Editor / outils locaux
+.vscode/*
+!.vscode/extensions.json
+.idea
+.cursor
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Caches et essais locaux
+.projects
+.shots
+.netlify
+dist
+
+# Maquettes HTML de référence (pas le site)
+index (2).html
+public/maquette-v2.html
+
+.env
+.env.*
+!.env.example

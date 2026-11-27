@@ -1,0 +1,19 @@
+import type { Visual } from "../modeles";
+
+export const visualImages: Record<Visual, string> = {
+  grill: "/images/poulet-braise.jpg",
+  yassa: "/images/yassa.jpg",
+  thieb: "/images/thieb.jpg",
+  mafe: "/images/mafe.jpg",
+  plantain: "/images/alloco.jpg",
+  pastel: "/images/pastel.jpg",
+  wings: "/images/pilons.jpg",
+  fries: "/images/frites.jpg",
+  rice: "/images/riz-rouge.jpg",
+  bucket: "/images/menu-partage.jpg",
+  drink: "/images/drinks/verre.svg",
+};
+
+export function dishImage(item: { image?: string; visual: Visual }) {
+  return item.image ?? visualImages[item.visual];
+}
