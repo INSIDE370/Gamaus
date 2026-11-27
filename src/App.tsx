@@ -14,20 +14,34 @@ import { KitchenPage } from "./pages/Cuisine";
 import { InvoicePage } from "./pages/Facture";
 import { PaymentCancelPage, PaymentSuccessPage } from "./pages/Paiement";
 import { CookiesPage, MentionsPage, PrivacyPage } from "./pages/Mentions";
+import { ConditionsPage } from "./pages/Conditions";
 import { MenuPage } from "./pages/Carte";
 import { ProductPage } from "./pages/Plat";
 import { ReservePage } from "./pages/Reservation";
 import { RestaurantPage, RestaurantsPage } from "./pages/Restaurants";
 import { ReviewsPage } from "./pages/Avis";
 import { StoryPage } from "./pages/Histoire";
+import { usePageMeta } from "./outils/referencement";
 
 function NotFound() {
+  usePageMeta("Page introuvable | GAMAUS", "Cette page n'existe pas sur le site GAMAUS.", "/404");
   return (
     <div className="mx-auto max-w-3xl px-4 py-20">
-      <h1 className="font-display text-5xl font-extrabold">Cette page n'existe pas.</h1>
-      <Link to="/" className="mt-6 inline-block font-semibold underline">
-        Retour à GAMAUS
-      </Link>
+      <p className="text-xs font-extrabold tracking-[0.18em] text-fire uppercase">Erreur 404</p>
+      <h1 className="mt-2 font-sans text-4xl font-extrabold tracking-tight text-ink md:text-5xl">
+        Cette page n'existe pas.
+      </h1>
+      <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/75">
+        Le lien est peut-être ancien, ou la page a été déplacée. Tu peux revenir à l'accueil ou ouvrir la carte.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link to="/" className="btn">
+          Accueil
+        </Link>
+        <Link to="/carte" className="btn sun">
+          Commander
+        </Link>
+      </div>
     </div>
   );
 }
@@ -61,6 +75,7 @@ export default function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/mentions-legales" element={<MentionsPage />} />
               <Route path="/confidentialite" element={<PrivacyPage />} />
+              <Route path="/conditions-generales" element={<ConditionsPage />} />
               <Route path="/cookies" element={<CookiesPage />} />
               <Route path="*" element={<NotFound />} />
             </Route>

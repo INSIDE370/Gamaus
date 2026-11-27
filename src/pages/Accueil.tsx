@@ -116,7 +116,7 @@ function Dish({ id, name, kind }: { id: string; name: string; kind: "plat" | "si
         <span className="relative block aspect-square overflow-hidden">
           <img
             src={image}
-            alt=""
+            alt={name}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.08] group-hover:rotate-1"

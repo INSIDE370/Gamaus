@@ -91,7 +91,9 @@ export function CookiesPage() {
       <div className="mt-8 space-y-4 leading-relaxed text-charbon/80">
         <p>Le site n’utilise pas de cookie publicitaire.</p>
         <p>
-          Le panier et quelques choix (mode, adresse, numéro pour te reconnecter à la fidélité) sont gardés dans le navigateur, sur ton appareil. Tu peux les effacer : tu perds seulement ce qui était local.
+          Au premier passage, un bandeau te demande si tu acceptes une mesure d’audience anonyme (Plausible). Les
+          choix essentiels (panier, mode, adresse, numéro fidélité) restent dans le navigateur même si tu refuses la
+          mesure. Tu peux effacer ces données locales dans les réglages du navigateur.
         </p>
         <p>
           Les points, l’historique fidélité et les commandes confirmées sont enregistrés côté restaurant. Les effacer dans le navigateur ne les supprime pas du serveur.

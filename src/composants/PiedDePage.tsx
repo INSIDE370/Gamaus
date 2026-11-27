@@ -115,6 +115,10 @@ export function Footer({ padForBar: _padForBar = false }: { padForBar?: boolean 
               <Link to="/cookies" className={lien}>
                 Cookies
               </Link>
+              ·
+              <Link to="/conditions-generales" className={lien}>
+                CGV
+              </Link>
             </span>
           </div>
         </div>

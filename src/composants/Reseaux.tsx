@@ -52,7 +52,7 @@ function Reel({ frame }: { frame: (typeof frames)[number] }) {
     >
       <img
         src={frame.src}
-        alt=""
+        alt={frame.alt}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.06]"

@@ -65,7 +65,7 @@ export function Offers() {
           <div className="aspect-[4/3] overflow-hidden border-b-4 border-ink bg-paper-2 lg:aspect-auto lg:min-h-0 lg:flex-1">
             <img
               src={dishImage(lead)}
-              alt=""
+              alt={lead.name}
               className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             />
           </div>
@@ -87,7 +87,7 @@ export function Offers() {
             <div className="aspect-[4/3] overflow-hidden border-b-4 border-ink bg-paper-2">
               <img
                 src={dishImage(product)}
-                alt=""
+                alt={product.name}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
             </div>

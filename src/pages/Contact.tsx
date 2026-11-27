@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { spots } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";
 import { Button } from "../composants/Bouton";
+import { ChampHoneypot, estSpamHoneypot } from "../composants/ChampHoneypot";
 import { OpeningHours } from "../composants/HorairesOuverture";
 import { resumeHoraires } from "../outils/horaires";
 import { usePageMeta } from "../outils/referencement";
@@ -9,6 +10,8 @@ import { usePageMeta } from "../outils/referencement";
 export function ContactPage() {
   const [note, setNote] = useState("");
   const [ready, setReady] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [erreur, setErreur] = useState("");
   const aulnay = spots.find((spot) => spot.id === "aulnay-sous-bois") ?? spots[0];
   const actions = [
     {
@@ -36,6 +39,15 @@ export function ContactPage() {
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
+    setErreur("");
+    if (estSpamHoneypot(honeypot)) {
+      setErreur("Envoi refusé.");
+      return;
+    }
+    if (note.trim().length < 10) {
+      setErreur("Écris au moins quelques mots (10 caractères).");
+      return;
+    }
     setReady(true);
   }
 
@@ -101,7 +113,8 @@ export function ContactPage() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl space-y-6 px-4 pb-16 md:px-8">
-        <form id="message" className="reveal scroll-mt-24 rounded-[1.6rem] bg-white p-6 shadow-carte md:p-8" onSubmit={onSubmit}>
+        <form id="message" className="reveal relative scroll-mt-24 rounded-[1.6rem] bg-white p-6 shadow-carte md:p-8" onSubmit={onSubmit}>
+          <ChampHoneypot value={honeypot} onChange={setHoneypot} />
           <p className="text-xs font-semibold tracking-[0.18em] text-terre uppercase">Message</p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight">Écris-nous.</h2>
           <p className="mt-2 text-sm leading-relaxed text-charbon/70">
@@ -111,6 +124,8 @@ export function ContactPage() {
             Message
             <textarea
               required
+              minLength={10}
+              maxLength={2000}
               value={note}
               onChange={(event) => setNote(event.target.value)}
               rows={5}
@@ -120,6 +135,7 @@ export function ContactPage() {
           <Button type="submit" variant="vert" className="mt-6">
             Préparer le message
           </Button>
+          {erreur ? <p className="mt-4 text-sm font-semibold text-fire">{erreur}</p> : null}
           {ready ? (
             <p className="menu-rise mt-4 rounded-2xl bg-sable px-4 py-3 text-sm font-semibold">Message prêt. Appelle Aulnay ou Drancy pour le dire.</p>
           ) : null}

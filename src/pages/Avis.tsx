@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { ChampHoneypot, estSpamHoneypot } from "../composants/ChampHoneypot";
 import { FaqList } from "../composants/ListeFaq";
 import { ReviewCard } from "../composants/CarteAvis";
 import { useAvisPublies } from "../hooks/useAvis";
@@ -30,6 +31,7 @@ export function ReviewsPage() {
   const [rating, setRating] = useState(5);
   const [sent, setSent] = useState("");
   const [envoi, setEnvoi] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   usePageMeta(
     "Avis clients | GAMAUS",
@@ -39,13 +41,25 @@ export function ReviewsPage() {
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    setEnvoi(true);
     setSent("");
+    if (estSpamHoneypot(honeypot)) {
+      setSent("Envoi refusé.");
+      return;
+    }
+    if (author.trim().length < 2) {
+      setSent("Indique ton prénom.");
+      return;
+    }
+    if (text.trim().length < 15) {
+      setSent("Le commentaire est trop court.");
+      return;
+    }
+    setEnvoi(true);
     try {
       const reponse = await fetch("/api/avis", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ author, text, rating }),
+        body: JSON.stringify({ author: author.trim(), text: text.trim(), rating }),
       });
       const corps = (await reponse.json()) as { message?: string };
       if (!reponse.ok) {
@@ -97,9 +111,10 @@ export function ReviewsPage() {
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
         <section id="laisser-avis" className="scroll-mt-24">
           <form
-            className="border-4 border-ink bg-white p-6 shadow-[8px_8px_0_#140d08] md:p-8"
+            className="relative border-4 border-ink bg-white p-6 shadow-[8px_8px_0_#140d08] md:p-8"
             onSubmit={onSubmit}
           >
+            <ChampHoneypot value={honeypot} onChange={setHoneypot} />
             <p className="text-xs font-extrabold tracking-[0.18em] text-fire uppercase">Votre avis</p>
             <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
               Laisse ton avis
@@ -111,6 +126,8 @@ export function ReviewsPage() {
               Prénom
               <input
                 required
+                minLength={2}
+                maxLength={40}
                 value={author}
                 onChange={(event) => setAuthor(event.target.value)}
                 className={champ}
@@ -140,6 +157,8 @@ export function ReviewsPage() {
               Commentaire
               <textarea
                 required
+                minLength={15}
+                maxLength={2000}
                 value={text}
                 onChange={(event) => setText(event.target.value)}
                 rows={5}

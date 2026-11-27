@@ -6,6 +6,8 @@ import { NewsletterPopup } from "./FenetreNewsletter";
 import { MobileOrderBar } from "./BarreCommande";
 import { Navbar } from "./BarreNavigation";
 import { ProductModal } from "./ModalePlat";
+import { BandeauCookies } from "./BandeauCookies";
+import { MesureAudience } from "./MesureAudience";
 
 export function Layout({ children }: { children?: ReactNode }) {
   const { pathname, hash } = useLocation();
@@ -52,6 +54,8 @@ export function Layout({ children }: { children?: ReactNode }) {
       <MobileOrderBar />
       <ProductModal />
       {cuisine ? null : <NewsletterPopup />}
+      {cuisine ? null : <BandeauCookies />}
+      {cuisine ? null : <MesureAudience />}
       {notice ? (
         <div role="status" className={`fixed left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 border-[3px] border-ink bg-ink px-4 py-3 text-sm text-paper shadow-[5px_5px_0_var(--color-fire)] ${showBar ? "bottom-24 md:bottom-6" : "bottom-6"}`}>
           <span>{notice}</span>
