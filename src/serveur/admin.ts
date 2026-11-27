@@ -9,7 +9,6 @@ import {
   ajusterAdmin,
   appliquerExpirationDepot,
   chercherComptes,
-  lireStockFidelite,
   publierCompte,
   statsFidelite,
   synchroniserAnnulationFidelite,

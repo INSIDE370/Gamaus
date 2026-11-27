@@ -29,6 +29,11 @@ export type DepotAvis = {
   ecrire: (corps: unknown) => Promise<void>;
 };
 
+export type DepotFidelite = {
+  lire: () => Promise<unknown>;
+  ecrire: (corps: unknown) => Promise<void>;
+};
+
 export type DepotReservations = {
   lire: () => Promise<{ etag: string; prises: Record<string, string[]> }>;
   ecrire: (etat: { prises: Record<string, string[]> }, seulementSi: string) => Promise<boolean>;
@@ -40,5 +45,6 @@ export function depotReglages(fichier?: string, options?: { migrer?: boolean }):
 export function depotCarte(fichier?: string, options?: { migrer?: boolean }): DepotCarte;
 export function depotLieux(fichier?: string, options?: { migrer?: boolean }): DepotLieux;
 export function depotAvis(fichier?: string, options?: { migrer?: boolean }): DepotAvis;
+export function depotFidelite(fichier?: string, options?: { migrer?: boolean }): DepotFidelite;
 export function depotReservations(fichier?: string, options?: { migrer?: boolean }): DepotReservations;
 export function baseExiste(fichier?: string): boolean;
