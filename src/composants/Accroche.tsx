@@ -7,6 +7,7 @@ import { formatPrice } from "../outils/prix";
 import { useProductSheet } from "../hooks/useFichePlat";
 import { useCart } from "../hooks/usePanier";
 import { Button } from "./Bouton";
+import { LienCommandeDelicity } from "./LienCommandeDelicity";
 
 export function Hero() {
   const poulet = getProduct("poulet-entier");
@@ -53,7 +54,7 @@ export function Hero() {
           </h1>
           <p className="mt-5 max-w-[30ch] text-lg font-semibold md:text-[22px]">{restaurant.promise}</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button href="/carte">Commander maintenant</Button>
+            <LienCommandeDelicity>Commander maintenant</LienCommandeDelicity>
             <Button href="/carte" variant="ghost">
               Voir les plats
             </Button>

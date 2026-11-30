@@ -3,6 +3,7 @@ import { spots } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";
 import { Button } from "../composants/Bouton";
 import { ChampHoneypot, estSpamHoneypot } from "../composants/ChampHoneypot";
+import { LienCommandeDelicity } from "../composants/LienCommandeDelicity";
 import { OpeningHours } from "../composants/HorairesOuverture";
 import { resumeHoraires } from "../outils/horaires";
 import { usePageMeta } from "../outils/referencement";
@@ -13,29 +14,6 @@ export function ContactPage() {
   const [honeypot, setHoneypot] = useState("");
   const [erreur, setErreur] = useState("");
   const aulnay = spots.find((spot) => spot.id === "aulnay-sous-bois") ?? spots[0];
-  const actions = [
-    {
-      kicker: "Livraison",
-      title: "Chez toi",
-      text: "Paiement en ligne ou en espèces. Les frais de course ne sont pas ajoutés.",
-      href: "/commander",
-      label: "Commander en livraison",
-    },
-    {
-      kicker: "Click & collect",
-      title: "À emporter",
-      text: "Tu commandes, tu récupères au restaurant.",
-      href: "/carte?service=emporter",
-      label: "Commander à emporter",
-    },
-    {
-      kicker: "Sur place",
-      title: "Au restaurant",
-      text: aulnay ? `Tu manges au ${aulnay.street}.` : "Tu manges au restaurant.",
-      href: aulnay?.mapsDirections ?? "/restaurants",
-      label: "Itinéraire",
-    },
-  ];
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -92,15 +70,12 @@ export function ContactPage() {
                 </li>
               ))}
             </ul>
-            <ul className="grid gap-2 sm:grid-cols-3">
-              {actions.map((action) => (
-                <li key={action.kicker}>
-                  <Button href={action.href} variant="vert" className="w-full px-3 text-xs">
-                    {action.label}
-                  </Button>
-                </li>
-              ))}
-            </ul>
+            <div className="grid gap-2">
+              <LienCommandeDelicity presentation="boutons" variant="vert" size="sm" className="w-full" />
+              <Button href={aulnay?.mapsDirections ?? "/restaurants"} variant="ghost" className="w-full px-3 text-xs" size="sm">
+                Itinéraire Aulnay
+              </Button>
+            </div>
           </div>
           <div className="overflow-hidden bg-[#3E3C03]">
             <img
