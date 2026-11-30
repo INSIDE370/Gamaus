@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useCart } from "../hooks/usePanier";
 import { ClocheSuivi } from "./ClocheSuivi";
-import { LienCommandeDelicity } from "./LienCommandeDelicity";
 import { Logo } from "./Logo";
 
 const links = [
@@ -67,9 +66,9 @@ export function Navbar() {
               </span>
             ) : null}
           </NavLink>
-          <LienCommandeDelicity size="sm" className="hidden md:inline-flex">
+          <Link to="/carte" className="btn sm hidden md:inline-flex">
             Commander →
-          </LienCommandeDelicity>
+          </Link>
           <button
             type="button"
             className="grid h-[46px] w-[46px] place-content-center border-[3px] border-ink text-[22px] lg:hidden"
@@ -91,9 +90,9 @@ export function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <span className="mt-3" onClick={() => setOpen(false)}>
-            <LienCommandeDelicity className="w-full justify-center">Commander →</LienCommandeDelicity>
-          </span>
+          <Link to="/carte" className="btn mt-3" onClick={() => setOpen(false)}>
+            Commander →
+          </Link>
         </nav>
       ) : null}
     </header>

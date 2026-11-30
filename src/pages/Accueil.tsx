@@ -14,7 +14,6 @@ import { JsonLd } from "../composants/DonneesStructurees";
 import { Moments } from "../composants/Reseaux";
 import { Offers } from "../composants/Offres";
 import { OrderCTA } from "../composants/AppelCommande";
-import { LienCommandeDelicity } from "../composants/LienCommandeDelicity";
 import { RestaurantCards } from "./Restaurants";
 import { usePageMeta } from "../outils/referencement";
 
@@ -392,7 +391,9 @@ function HomeMobileBar() {
       <a href="#specialites" className="btn sun">
         La carte
       </a>
-      <LienCommandeDelicity>Commander</LienCommandeDelicity>
+      <Link to="/carte" className="btn">
+        Commander
+      </Link>
     </div>
   );
 }

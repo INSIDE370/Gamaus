@@ -21,7 +21,6 @@ import { ReservePage } from "./pages/Reservation";
 import { RestaurantPage, RestaurantsPage } from "./pages/Restaurants";
 import { ReviewsPage } from "./pages/Avis";
 import { StoryPage } from "./pages/Histoire";
-import { LienCommandeDelicity } from "./composants/LienCommandeDelicity";
 import { usePageMeta } from "./outils/referencement";
 
 function NotFound() {
@@ -39,7 +38,9 @@ function NotFound() {
         <Link to="/" className="btn">
           Accueil
         </Link>
-        <LienCommandeDelicity variant="sun">Commander</LienCommandeDelicity>
+        <Link to="/carte" className="btn sun">
+          Commander
+        </Link>
       </div>
     </div>
   );

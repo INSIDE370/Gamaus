@@ -59,7 +59,7 @@ export function Footer({ padForBar: _padForBar = false }: { padForBar?: boolean 
                   </Link>
                 </li>
                 <li>
-                  <Link to="/restaurants#commander" className={lien}>
+                  <Link to="/carte" className={lien}>
                     Commander
                   </Link>
                 </li>

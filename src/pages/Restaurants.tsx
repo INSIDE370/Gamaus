@@ -1,7 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { OpeningHours } from "../composants/HorairesOuverture";
 import { Button } from "../composants/Bouton";
-import { LienCommandeDelicity } from "../composants/LienCommandeDelicity";
 import { getSpot, spots } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";
 import { getOpeningStatus, resumeHoraires } from "../outils/horaires";
@@ -55,10 +54,7 @@ export function RestaurantCards() {
                   <small className="mb-1 block text-[11px] font-extrabold tracking-[0.18em] text-fire uppercase">Horaires</small>
                   <p className="font-semibold">{resumeHoraires(spot.hours)}</p>
                 </div>
-                <div className="mt-1.5 flex flex-wrap items-start gap-3 sm:col-span-2">
-                  <LienCommandeDelicity restaurantId={spot.id} size="sm" variant="safran">
-                    Commander
-                  </LienCommandeDelicity>
+                <div className="mt-1.5 flex flex-wrap gap-3 sm:col-span-2">
                   <a href={spot.mapsDirections} target="_blank" rel="noopener noreferrer" className="btn sm">
                     Itinéraire
                   </a>
@@ -92,7 +88,7 @@ export function RestaurantsPage() {
           La même cuisine, deux salles. Tu choisis la table la plus proche.
         </p>
       </div>
-      <div id="commander" className="mt-8 scroll-mt-28">
+      <div className="mt-8">
         <RestaurantCards />
       </div>
     </section>
@@ -163,15 +159,21 @@ export function RestaurantPage() {
           <a className="mt-3 inline-block text-lg font-semibold text-terre" href={`tel:${spot.phoneTel}`}>
             {spot.phoneDisplay}
           </a>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
-            <LienCommandeDelicity restaurantId={spot.id} variant="safran">
-              Commander
-            </LienCommandeDelicity>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {spot.id === "drancy" ? (
-              <Button href="/restaurants/drancy/reserver" variant="ghost">
+              <Button href="/restaurants/drancy/reserver" variant="safran">
                 Réservez votre place
               </Button>
-            ) : null}
+            ) : (
+              <>
+                <Button href="/carte" variant="safran">
+                  Livraison
+                </Button>
+                <Button href="/carte" variant="ghost">
+                  Click & collect
+                </Button>
+              </>
+            )}
           </div>
           {spot.id === "aulnay-sous-bois" ? (
             <a className="mt-4 inline-block text-sm font-semibold text-terre" href={spot.deliveryHref} target="_blank" rel="noopener noreferrer">
