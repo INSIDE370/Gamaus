@@ -1,3 +1,4 @@
+/** Galerie de plats et d’ambiances avec légendes superposées. */
 import { gallery } from "../donnees/galerie";
 import { dishImage } from "../donnees/visuels";
 

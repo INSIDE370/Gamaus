@@ -1,3 +1,4 @@
+/** Galerie des vidéos Instagram, lues uniquement lorsqu’elles sont visibles. */
 import { useEffect, useRef } from "react";
 import { restaurant } from "../donnees/restaurant";
 
@@ -32,6 +33,7 @@ function Reel({ frame }: { frame: (typeof frames)[number] }) {
     };
     const observer = new IntersectionObserver(
       ([entry]) => {
+        // Mettre les vidéos hors écran en pause limite les ressources consommées.
         if (entry.isIntersecting) play();
         else video.pause();
       },

@@ -1,3 +1,5 @@
+// Images de repli associées aux familles visuelles des plats.
+// Une image propre au produit reste prioritaire lorsqu'elle existe.
 import type { Visual } from "../modeles";
 
 export const visualImages: Record<Visual, string> = {

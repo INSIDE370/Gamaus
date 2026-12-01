@@ -1,3 +1,5 @@
+// Centralise le programme de fidélité et le compte du client connecté.
+// Le téléphone mémorisé permet de retrouver le solde entre deux visites.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { programmeParDefaut, type ProgrammeFidelite, type RecompenseFidelite } from "../donnees/fidelite";
 
@@ -97,6 +99,7 @@ export function LoyaltyProvider({ children }: { children: ReactNode }) {
     if (!reponse.ok) return data.message ?? "La fidélité n'a pas répondu.";
     if (data.programme) setProgramme(data.programme);
     if (data.compte) {
+      // Le dernier compte activé devient le compte courant de ce navigateur.
       setCompte(data.compte);
       setTelephone(data.compte.telephone);
       localStorage.setItem(TELEPHONE_KEY, data.compte.telephone);
@@ -106,6 +109,7 @@ export function LoyaltyProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<LoyaltyContextValue>(() => {
     const year = Number(jourFrance().slice(0, 4));
+    // Toutes les actions métier passent par le même point d'entrée côté serveur.
     return {
       programme,
       compte,

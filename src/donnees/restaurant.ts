@@ -1,3 +1,5 @@
+// Coordonnées, liens et informations pratiques du restaurant.
+// Cette fiche sert de référence commune aux pages publiques.
 export const restaurant = {
   name: "GAMAUS",
   tagline: "Les saveurs de l'Afrique.",

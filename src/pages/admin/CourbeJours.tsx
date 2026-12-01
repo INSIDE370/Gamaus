@@ -1,3 +1,4 @@
+// Courbe du tableau de bord : visualise les commandes et encaissements jour par jour.
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { formatPrice } from "../../outils/prix";
 
@@ -20,6 +21,7 @@ function dateLue(jour: string) {
 }
 
 function tangentes(points: Point[]) {
+  // Les tangentes sont bornées pour lisser la courbe sans dépasser les valeurs observées.
   const n = points.length;
   const pente: number[] = [];
   const pas: number[] = [];

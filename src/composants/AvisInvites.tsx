@@ -1,3 +1,4 @@
+/** Sélection d’avis clients publiés, mise en scène sur la page d’accueil. */
 import { Link } from "react-router-dom";
 import { useAvisPublies } from "../hooks/useAvis";
 

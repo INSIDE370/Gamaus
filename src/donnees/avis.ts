@@ -1,3 +1,5 @@
+// Avis de référence affichés lorsque la version publiée n'est pas disponible.
+// Les avis déposés sur le site sont ajoutés après modération.
 import type { Review } from "../modeles";
 
 export const reviews: Review[] = [

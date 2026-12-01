@@ -4,6 +4,8 @@ export type ReglagesFraisPaiement = {
   fixe: number;
 };
 
+// Les frais combinent une part proportionnelle et une part fixe. Le calcul part
+// toujours du total hors frais pour rester stable si la commande est recalculée.
 export const fraisPaiementParDefaut: ReglagesFraisPaiement = {
   actif: true,
   pourcent: 1.5,

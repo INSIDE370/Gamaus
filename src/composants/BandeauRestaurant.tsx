@@ -1,3 +1,4 @@
+/** En-tête de la carte avec coordonnées, horaires et mode de commande. */
 import { restaurant } from "../donnees/restaurant";
 import { OpeningHours } from "./HorairesOuverture";
 import { ServiceMode } from "./ModeService";

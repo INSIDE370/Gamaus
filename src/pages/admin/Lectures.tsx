@@ -1,3 +1,4 @@
+// Vues administratives en lecture : paiements, clients, notifications, paramètres et journal.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { formatPrice } from "../../outils/prix";
@@ -14,6 +15,7 @@ function useJson<T>(url: string) {
   const [message, setMessage] = useState("");
   const [chargement, setChargement] = useState(true);
   useEffect(() => {
+    // Chaque rubrique partage le même cycle de chargement et annule la requête en quittant la page.
     const controleur = new AbortController();
     fetch(url, { signal: controleur.signal })
       .then(async (reponse) => {

@@ -1,3 +1,4 @@
+/** État d’ouverture actuel, avec détail facultatif des horaires de la semaine. */
 import { openingHours, type DayHours } from "../donnees/horairesOuverture";
 import { getOpeningStatus, scheduleLabel } from "../outils/horaires";
 

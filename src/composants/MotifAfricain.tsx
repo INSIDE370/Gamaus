@@ -1,3 +1,4 @@
+/** Séparateur décoratif inspiré de formes géométriques africaines. */
 export function AfricanMotif() {
   return (
     <div className="flex items-center gap-4 px-4 md:px-8" aria-hidden="true">

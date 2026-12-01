@@ -1,3 +1,4 @@
+/** Ligne de panier avec options, prix unitaire et réglage de la quantité. */
 import { categories } from "../donnees/categories";
 import { getProduct } from "../donnees/plats";
 import { dishImage } from "../donnees/visuels";

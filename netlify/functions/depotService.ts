@@ -1,6 +1,8 @@
 import { getStore } from "@netlify/blobs";
 import { lireReglages } from "../../src/serveur/serviceRestaurant";
 
+// Adaptateurs Netlify Blobs : ils exposent la même forme de dépôts que SQLite
+// afin de garder les règles métier indépendantes de l'hébergement.
 export function reservationsNetlify() {
   const stock = getStore("reservations");
   return {
@@ -11,6 +13,8 @@ export function reservationsNetlify() {
       return { etag: lu.etag ?? "", prises };
     },
     ecrire: async (etat: { prises: Record<string, string[]> }, seulementSi: string) => {
+      // L'ETag empêche deux clients de prendre la dernière place du même créneau.
+      // Une création initiale passe par onlyIfNew, les suivantes par onlyIfMatch.
       const resultat = seulementSi
         ? await stock.setJSON("creneaux", { prises: etat.prises }, { onlyIfMatch: seulementSi })
         : await stock.setJSON("creneaux", { prises: etat.prises }, { onlyIfNew: true });
@@ -20,6 +24,8 @@ export function reservationsNetlify() {
 }
 
 export function reglagesNetlify() {
+  // Carte, lieux, avis et fidélité partagent le store "reglages", chacun sous
+  // une clé stable. Les commandes et réservations restent dans leurs stores dédiés.
   const stock = getStore("reglages");
   return {
     lireReglages: () => stock.get("exploitation", { type: "json" as const }) as Promise<unknown>,

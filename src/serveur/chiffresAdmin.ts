@@ -1,3 +1,4 @@
+// Calcul des indicateurs, périodes et filtres du tableau de bord.
 import { categories } from "../donnees/categories";
 import { getProduct } from "../donnees/plats";
 import { statutsCommande, type CommandeEnregistree, type ModeReception, type StatutCommande } from "../outils/calculCommande";
@@ -87,6 +88,7 @@ function telephone(valeur: string) {
 }
 
 export function calculerVue(commandes: CommandeEnregistree[], toutes: CommandeEnregistree[], debut: number, fin: number, chiffres: boolean) {
+  // Les montants restent masqués pour les rôles sans accès aux chiffres.
   const dans = commandes.filter((commande) => dansPeriode(commande, debut, fin));
   const payees = dans.filter((commande) => commande.payee && commande.rembourse !== true);
   const encaissements = Math.round(payees.reduce((total, commande) => total + commande.total, 0) * 100) / 100;

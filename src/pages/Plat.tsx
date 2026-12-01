@@ -1,3 +1,4 @@
+// Fiche d’un plat : résout le produit depuis l’URL et affiche son détail commandable.
 import { Link, useParams } from "react-router-dom";
 import { ProductDetail } from "../composants/ModalePlat";
 import { getProduct } from "../donnees/plats";

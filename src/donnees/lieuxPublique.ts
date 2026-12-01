@@ -1,3 +1,5 @@
+// Validation des coordonnées et horaires saisis dans l'administration.
+// Les fiches valides sont transformées en données prêtes pour le site public.
 import type { DayHours } from "./horairesOuverture";
 import { getSpot, spots, type Spot } from "./lieux";
 
@@ -79,6 +81,7 @@ function horairesPublies(fiche: FicheLieu): DayHours[] {
 
 export function publierLieux(brut: unknown): Spot[] {
   const fiches = new Map(lireFiches(brut).map((fiche) => [fiche.id, fiche]));
+  // Les liens cartographiques sont recalculés à partir de l'adresse publiée.
   return spots.map((spot) => {
     const fiche = fiches.get(spot.id);
     if (!fiche) return spot;

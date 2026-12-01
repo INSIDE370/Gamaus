@@ -5,6 +5,8 @@ import { publierCarte } from "../../src/donnees/cartePublique";
 import { publierLieux } from "../../src/donnees/lieuxPublique";
 import { carteNetlify, fideliteNetlify, lieuxNetlify, reglagesNetlify, reservationsNetlify } from "./depotService";
 
+// Fonction passerelle : elle branche Stripe sur les dépôts Blobs puis délègue
+// toute la validation et le traitement des webhooks au serveur métier partagé.
 export default async (requete: Request) => {
   const stock = getStore("commandes");
   return repondrePaiement(

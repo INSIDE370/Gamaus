@@ -1,3 +1,4 @@
+// API publique des réglages de service, créneaux et devis de livraison.
 import { getSpot, type Spot } from "../donnees/lieux";
 import type { ModeReception } from "../outils/calculCommande";
 import { adresseDepuisPosition, distanceOpenRoute } from "./distance";
@@ -70,6 +71,7 @@ export async function repondreService(
 }
 
 async function kilometres(reglages: ReglagesService, fulfillment: ModeReception, restaurantId: string, adresse: string, cleCarte: string, lieux?: Spot[]) {
+  // La distance n'est calculée que lorsque la tarification au kilomètre s'applique.
   if (fulfillment !== "livraison" || reglages.livraison.mode !== "distance") return null;
   const lieu = lieux ? lieux.find((spot) => spot.id === restaurantId) : getSpot(restaurantId);
   if (!lieu) return "Choisis Aulnay-sous-Bois ou Drancy.";

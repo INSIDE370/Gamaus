@@ -1,3 +1,4 @@
+/** Raccourci mobile fixe vers la validation du panier. */
 import { useLocation } from "react-router-dom";
 import { useCart } from "../hooks/usePanier";
 import { useProductSheet } from "../hooks/useFichePlat";

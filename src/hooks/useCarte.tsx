@@ -1,3 +1,5 @@
+// Fournit la carte et ses catégories à toute l'application.
+// Le catalogue local reste disponible si le service de publication ne répond pas.
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { categories } from "../donnees/categories";
 import { poserLieux, type Spot } from "../donnees/lieux";
@@ -14,6 +16,7 @@ export function CatalogueProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const controleur = new AbortController();
+    // La carte est rechargée au retour sur la fenêtre ou après une publication.
     const charger = () => {
       void fetch("/api/carte", { cache: "no-store", signal: controleur.signal })
         .then((reponse) => reponse.json())

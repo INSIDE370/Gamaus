@@ -1,3 +1,4 @@
+// Réglages de livraison : tarifs, zones, distances et capacité des créneaux.
 import { useEffect, useState } from "react";
 import { spots } from "../../donnees/lieux";
 import { useSessionAdmin } from "./session";
@@ -42,6 +43,7 @@ export function ReglagesLivraison() {
   }
 
   async function enregistrer(suivant: Reglages) {
+    // Tous les réglages partent ensemble afin que le serveur conserve un ensemble cohérent.
     setMessage("");
     const reponse = await fetch("/api/admin/reglages", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(suivant) });
     const corps = (await reponse.json()) as Reglages;

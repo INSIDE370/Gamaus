@@ -1,3 +1,4 @@
+// Page des avis : présente les retours publiés et envoie les nouvelles contributions en modération.
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ChampHoneypot, estSpamHoneypot } from "../composants/ChampHoneypot";
@@ -42,6 +43,7 @@ export function ReviewsPage() {
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setSent("");
+    // Un avis valide rejoint la file de modération avant toute publication.
     if (estSpamHoneypot(honeypot)) {
       setSent("Envoi refusé.");
       return;

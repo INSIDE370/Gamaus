@@ -1,3 +1,4 @@
+/** Illustration vectorielle de plat, déclinée selon plusieurs univers culinaires. */
 import type { Visual } from "../modeles";
 
 const scenes: Record<Visual, { bg: string; plate: string; food: string; accent: string }> = {

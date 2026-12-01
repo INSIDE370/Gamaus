@@ -1,3 +1,4 @@
+/** Charge la mesure d’audience Plausible uniquement après consentement. */
 import { useEffect } from "react";
 import { lireConsentement, type ConsentementCookies } from "./BandeauCookies";
 

@@ -1,3 +1,5 @@
+// Horaires d'ouverture par défaut du restaurant d'Aulnay.
+// Ils sont remplacés si une fiche plus récente est publiée.
 export type DayHours = {
   day: number;
   label: string;

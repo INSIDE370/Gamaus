@@ -4,10 +4,13 @@ import { repondreAdmin, type UtilisateurAdmin } from "../../src/serveur/admin";
 import { rembourserCommande } from "../../src/serveur/remboursementStripe";
 import { avisNetlify, carteNetlify, fideliteNetlify, lieuxNetlify, reglagesNetlify, reservationsNetlify } from "./depotService";
 
+// Assemblage de l'administration hébergée : commandes, comptes et réglages vivent
+// dans Blobs, tandis que les secrets restent exclusivement dans l'environnement Netlify.
 async function lister() {
   const stock = getStore("commandes");
   const { blobs } = await stock.list();
   const commandes: CommandeEnregistree[] = [];
+  // Un blob illisible ne doit pas rendre toute l'administration indisponible.
   for (const blob of blobs) {
     try {
       const commande = (await stock.get(blob.key, { type: "json" })) as CommandeEnregistree | null;

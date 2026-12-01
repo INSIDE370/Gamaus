@@ -1,3 +1,5 @@
+// Pilote l'ouverture de la fiche détaillée d'un plat.
+// Le contexte évite de transmettre cet état à travers chaque page.
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 type SheetContextValue = {

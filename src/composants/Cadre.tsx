@@ -1,3 +1,4 @@
+/** Cadre commun des pages : navigation, contenu, pied de page et éléments globaux. */
 import { useEffect, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useCart } from "../hooks/usePanier";
@@ -12,6 +13,7 @@ import { MesureAudience } from "./MesureAudience";
 export function Layout({ children }: { children?: ReactNode }) {
   const { pathname, hash } = useLocation();
   const { notice, count } = useCart();
+  // Les écrans opérationnels restent sobres et n’affichent pas les sollicitations marketing.
   const cuisine = pathname === "/cuisine" || pathname.startsWith("/facture") || pathname.startsWith("/suivi") || pathname.startsWith("/paiement");
   const showBar = count > 0 && pathname !== "/commander" && !cuisine;
   const waveFooter = pathname === "/" || pathname === "/contact";

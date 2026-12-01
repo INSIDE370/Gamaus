@@ -1,3 +1,4 @@
+/** Carte d’un plat, avec aperçu, tarif courant et ajout rapide au panier. */
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { categories } from "../donnees/categories";

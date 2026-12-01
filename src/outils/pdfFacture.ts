@@ -2,6 +2,8 @@ import type { VueFacture } from "./calculCommande";
 import { formatPrice } from "./prix";
 import { texteReglement } from "./reglementTexte";
 
+// Génération PDF sans dépendance externe : le document est assemblé directement
+// avec les primitives PDF pour rester téléchargeable depuis le navigateur.
 const modes = {
   livraison: "Livraison",
   emporter: "Click & collect",
@@ -65,6 +67,8 @@ function octet(caractere: string) {
 }
 
 function echapper(valeur: string) {
+  // Les polices standard du PDF utilisent WinAnsi. On simplifie donc les glyphes
+  // absents et on protège les caractères réservés des chaînes PDF.
   const propre = valeur
     .replace(/\u202f|\u00a0/g, " ")
     .replace(/œ/g, "oe")
@@ -115,6 +119,7 @@ export function octetsFacture(facture: VueFacture, logo?: LogoFacture | null) {
   const largeur = droite - gauche;
 
   function page() {
+    // Chaque changement de page clôt le flux courant puis recrée le fond papier.
     if (morceaux.length > 0) pages.push(morceaux.join("\n"));
     morceaux = [];
     y = 800;
@@ -306,6 +311,8 @@ export function octetsFacture(facture: VueFacture, logo?: LogoFacture | null) {
 
   if (morceaux.length > 0) pages.push(morceaux.join("\n"));
 
+  // Le catalogue, les pages, les flux, les polices et l'image sont écrits à la main.
+  // Les offsets calculés ensuite alimentent la table xref attendue par les lecteurs PDF.
   const objets: string[] = [];
   const enfants = pages.map((_, index) => `${3 + index * 2} 0 R`).join(" ");
   objets.push("1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n");
@@ -357,6 +364,8 @@ function latin1(octets: Uint8Array) {
 
 async function chargerLogo(): Promise<LogoFacture | null> {
   try {
+    // Le logo est aplati sur le fond de la facture avant conversion en RVB :
+    // le format d'image PDF utilisé ici ne gère pas de canal alpha.
     const reponse = await fetch("/logo-gamaus.png");
     if (!reponse.ok) return null;
     const image = await createImageBitmap(await reponse.blob());

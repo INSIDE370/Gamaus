@@ -1,3 +1,5 @@
+// Modèles partagés entre le catalogue, le panier et les avis.
+// Ils décrivent les données échangées sans dépendre des composants d'interface.
 export type Visual =
   | "grill"
   | "yassa"

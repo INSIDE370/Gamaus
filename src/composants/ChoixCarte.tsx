@@ -1,3 +1,4 @@
+/** Présente le paiement par carte et les moyens acceptés. */
 export function LogoVisa() {
   return (
     <svg viewBox="0 0 48 16" className="h-4 w-10" aria-hidden="true">

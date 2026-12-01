@@ -1,3 +1,5 @@
+// Validation et classement des avis déposés sur le site.
+// Les avis officiels et ceux des clients partagent ensuite le même format public.
 import { reviews } from "./avis";
 import type { Review } from "../modeles";
 
@@ -67,6 +69,7 @@ export function lireDepot(brut: unknown): DepotAvis {
     ? [...new Set(source.masques.filter((id): id is string => typeof id === "string" && connus.has(id)))]
     : [];
   const vus = new Set<string>();
+  // Les doublons et les entrées invalides sont écartés avant la modération.
   const recus = Array.isArray(source.recus)
     ? source.recus.flatMap((item) => {
         const avis = lireRecu(item);
@@ -98,6 +101,7 @@ export function classer(brut: unknown) {
   };
 }
 
+// Seuls les avis publiés quittent la file de modération.
 export function publierAvis(brut: unknown): Review[] {
   const file = classer(brut);
   return file.publies.map(({ id, author, text, source, date, rating }) => ({ id, author, text, source, date, rating }));

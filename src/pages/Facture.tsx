@@ -1,3 +1,4 @@
+// Suivi et facture client : actualise la commande jusqu’à sa remise ou son annulation.
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "../composants/Bouton";
@@ -30,6 +31,7 @@ export function InvoicePage() {
     let ignore = false;
     let actif = true;
 
+    // Le suivi est rafraîchi tant que la commande n’a pas atteint un état final.
     async function charger() {
       try {
         const reponse = await fetch(`/api/facture/${encodeURIComponent(cle)}`, { cache: "no-store" });
@@ -42,6 +44,7 @@ export function InvoicePage() {
           return;
         }
         setFacture(corps);
+        // La dernière version reçue alimente aussi l’historique et les alertes locales.
         memoriserFacture(corps);
         noterChangementSuivi(corps);
         marquerAlertesLues(corps.cle);

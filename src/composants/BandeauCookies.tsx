@@ -1,3 +1,4 @@
+/** Recueille et mémorise le choix de consentement pour la mesure d’audience. */
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -16,7 +17,7 @@ export function lireConsentement(): ConsentementCookies | null {
     const lu = JSON.parse(brut) as ConsentementCookies;
     if (lu && typeof lu.mesure === "boolean") return { necessaire: true, mesure: lu.mesure, date: lu.date };
   } catch {
-    /* ignore */
+    /* Consentement absent ou illisible : le bandeau sera proposé à nouveau. */
   }
   return null;
 }

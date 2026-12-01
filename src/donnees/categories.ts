@@ -1,3 +1,5 @@
+// Catégories de référence utilisées pour ranger et filtrer la carte.
+// Leur ordre détermine l'affichage par défaut.
 import type { Category } from "../modeles";
 
 export const categories: Category[] = [

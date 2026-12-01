@@ -1,3 +1,4 @@
+/** Récapitulatif du panier, des remises, frais, récompenses et totaux de commande. */
 import { Link, useLocation } from "react-router-dom";
 import { orderTotals, pointsAttendus } from "../donnees/fidelite";
 import { getProduct } from "../donnees/plats";

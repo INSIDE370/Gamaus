@@ -1,3 +1,4 @@
+// Modération des avis : publication, refus et retrait des contributions du site public.
 import { useEffect, useState } from "react";
 import type { FicheAvis } from "../../donnees/avisPublique";
 
@@ -73,6 +74,7 @@ export function AvisAdmin() {
   }, []);
 
   async function decider(id: string, decision: "publier" | "refuser" | "retirer") {
+    // Après chaque décision, la file est relue pour refléter l’état réellement enregistré.
     setEnvoi(`${id}:${decision}`);
     setMessage("");
     try {

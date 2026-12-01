@@ -1,3 +1,4 @@
+/** Fenêtre d’inscription à la newsletter, ouverte automatiquement ou à la demande. */
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { useLoyalty } from "../hooks/useFidelite";
 

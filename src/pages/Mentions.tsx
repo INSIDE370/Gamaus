@@ -1,3 +1,4 @@
+// Pages juridiques : regroupe les mentions légales et les informations de confidentialité du site.
 import { spots } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";
 import { usePageMeta } from "../outils/referencement";

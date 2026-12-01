@@ -1,3 +1,4 @@
+/** Choix du restaurant et saisie de l’adresse selon le mode de service. */
 import { useState } from "react";
 import { spots } from "../donnees/lieux";
 import { useCart } from "../hooks/usePanier";
@@ -10,6 +11,7 @@ export function ServiceDetails({ encadre = true }: { encadre?: boolean }) {
   const delivery = fulfillment === "livraison";
 
   async function utiliserMaPosition() {
+    // Le serveur transforme les coordonnées en adresse exploitable pour le devis.
     if (!navigator.geolocation) {
       setGeo("erreur");
       setGeoMessage("Ce téléphone ne donne pas la position.");

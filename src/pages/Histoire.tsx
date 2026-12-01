@@ -1,3 +1,4 @@
+// Page éditoriale consacrée à l’histoire, aux valeurs et aux adresses de GAMAUS.
 import { restaurant } from "../donnees/restaurant";
 import { Button } from "../composants/Bouton";
 import { usePageMeta } from "../outils/referencement";

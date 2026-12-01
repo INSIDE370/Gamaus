@@ -1,3 +1,4 @@
+// Tunnel de commande : collecte le service, les coordonnées, le créneau et le moyen de paiement.
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CartPanel } from "../composants/Panier";
@@ -101,6 +102,7 @@ export function OrderPage() {
   async function envoyer(event: FormEvent) {
     event.preventDefault();
     if (count === 0 || envoi || !spot || bloque) return;
+    // Le paiement en espèces crée immédiatement la commande et son suivi.
     setEnvoi(true);
     setMessage("");
     try {
@@ -126,6 +128,7 @@ export function OrderPage() {
         return;
       }
       setCommande(corps);
+      // On conserve une copie locale de la facture avant de vider le panier.
       const facture = vueFacture(corps);
       memoriserFacture(facture);
       noterChangementSuivi(facture);
@@ -141,6 +144,7 @@ export function OrderPage() {
 
   async function payer() {
     if (count === 0 || paiement || envoi || !spot || bloque) return;
+    // Le serveur prépare la session Stripe puis le navigateur prend le relais.
     setPaiement(true);
     setMessage("");
     try {

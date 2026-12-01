@@ -5,6 +5,8 @@ import { preparerCommande, vueFacture } from "../outils/calculCommande";
 import { enrichirRecompenseCommande } from "./fideliteComptes";
 import { appliquerService, type DepotReservations, type ReglagesService } from "./serviceRestaurant";
 
+// Point d'entrée des commandes hors paiement en ligne. Le traitement garde le même
+// ordre que Stripe : validation du panier, fidélité, règles de service, puis écriture.
 export type DepotCommandes = {
   lire: (cle: string) => Promise<CommandeEnregistree | null>;
   ecrire: (cle: string, commande: CommandeEnregistree) => Promise<void>;
@@ -17,6 +19,8 @@ export async function enregistrerCommande(
 ) {
   const preparee = preparerCommande(demande, service?.catalogue, service?.lieux);
   if (!preparee.ok) return { statut: preparee.statut, corps: { message: preparee.message } };
+  // La clé UUID rend la création rejouable : un double clic renvoie la commande
+  // déjà enregistrée au lieu de réserver deux créneaux.
   const deja = await depot.lire(preparee.commande.cle);
   if (deja) return { statut: 200, corps: deja };
   const avecRecompense = service
@@ -32,6 +36,7 @@ export async function enregistrerCommande(
 }
 
 export async function lireFacture(cle: string, depot: DepotCommandes) {
+  // La vue facture filtre les champs internes avant exposition au client.
   if (!/^[0-9a-f-]{36}$/i.test(cle)) return { statut: 404, corps: { message: "Cette facture est introuvable." } };
   const commande = await depot.lire(cle);
   if (!commande?.numero) return { statut: 404, corps: { message: "Cette facture est introuvable." } };

@@ -1,3 +1,4 @@
+/** Sélection éditoriale des offres mises en avant sur la page d’accueil. */
 import { Link } from "react-router-dom";
 import { useCatalogue } from "../hooks/useCarte";
 import { dishImage } from "../donnees/visuels";

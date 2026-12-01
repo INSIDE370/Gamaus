@@ -1,3 +1,4 @@
+// Page panier : réunit le contenu de la commande et le choix du mode de service.
 import { CartPanel } from "../composants/Panier";
 import { ServiceMode } from "../composants/ModeService";
 import { ServiceDetails } from "../composants/ParcoursService";

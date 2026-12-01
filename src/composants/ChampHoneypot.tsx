@@ -1,4 +1,4 @@
-/** Champ caché anti-bots. S’il est rempli, le formulaire est rejeté. */
+/** Champ leurre invisible : un robot le remplit souvent, contrairement à un visiteur. */
 export function ChampHoneypot({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0">

@@ -1,3 +1,4 @@
+// Outils d'affichage et de calcul des horaires en heure de Paris.
 import { openingHours, type DayHours } from "../donnees/horairesOuverture";
 
 const weekdayIndex: Record<string, number> = {
@@ -49,6 +50,7 @@ export function formatHour(value: string) {
 }
 
 export function getOpeningStatus(date = new Date(), schedule: DayHours[] = openingHours) {
+  // Le prochain créneau ouvert est recherché sur une semaine complète.
   const now = parisNow(date);
   const today = schedule.find((entry) => entry.day === now.day);
 

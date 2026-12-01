@@ -1,3 +1,4 @@
+// Coquille de l’administration : session, navigation par rôle et routage des outils métier.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import { DetailCommande, ListeCommandes } from "./admin/CommandesAdmin";
@@ -97,6 +98,7 @@ function Annonces() {
 
   useEffect(() => {
     let ignore = false;
+    // La première lecture initialise la référence, les suivantes annoncent les nouvelles commandes.
     const lire = async () => {
       try {
         const reponse = await fetch("/api/admin/commandes?preset=aujourdhui", { cache: "no-store" });

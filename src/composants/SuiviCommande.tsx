@@ -1,3 +1,4 @@
+/** Frise d’avancement d’une commande, adaptée au mode de réception choisi. */
 import type { ModeReception, StatutCommande, VueFacture } from "../outils/calculCommande";
 
 const libelles: Record<StatutCommande, string> = {

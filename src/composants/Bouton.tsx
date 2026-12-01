@@ -1,3 +1,4 @@
+/** Bouton partagé qui choisit automatiquement entre action, lien interne et lien externe. */
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Link } from "react-router-dom";
 

@@ -1,3 +1,4 @@
+/** Galerie éditoriale autour des cultures, gestes et savoir-faire africains. */
 import { Button } from "./Bouton";
 
 const frames = [

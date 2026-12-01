@@ -1,3 +1,4 @@
+// Réglage des promotions : pilote la remise automatique du click & collect.
 import { useEffect, useState, type FormEvent } from "react";
 import { spots } from "../../donnees/lieux";
 
@@ -35,6 +36,7 @@ export function PromotionsAdmin() {
 
   async function enregistrer(event: FormEvent) {
     event.preventDefault();
+    // Le pourcentage validé est intégré aux réglages globaux sans toucher aux autres options.
     const valeur = Number(pourcent);
     if (!Number.isInteger(valeur) || valeur < 0 || valeur > 50) {
       setMessage("Indique un pourcentage entier, entre 0 et 50.");

@@ -1,3 +1,4 @@
+/** Présentation imprimable d’une facture, de son règlement et de ses lignes. */
 import type { VueFacture } from "../outils/calculCommande";
 import { formatPrice } from "../outils/prix";
 import { nomMarqueCarte, texteReglement } from "../outils/reglementTexte";

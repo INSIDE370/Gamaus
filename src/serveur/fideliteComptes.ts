@@ -1,3 +1,4 @@
+// Gestion des comptes, mouvements et récompenses du programme de fidélité.
 import { getProduct } from "../donnees/plats";
 import { programmeParDefaut, pointsAttendus, type ProgrammeFidelite, type RecompenseFidelite } from "../donnees/fidelite";
 import type { CommandeEnregistree } from "../outils/calculCommande";
@@ -130,6 +131,7 @@ function appliquerMouvement(
   commandeCle?: string,
   par?: string,
 ) {
+  // La référence rend chaque crédit ou débit idempotent.
   if (compte.mouvements.some((mouvement) => mouvement.ref === ref)) {
     return { ok: false as const, message: "Ce mouvement est déjà enregistré.", compte };
   }
@@ -343,6 +345,7 @@ export function recompensePublique(recompense: RecompenseFidelite) {
 }
 
 export function expirerPointsCompte(compte: CompteFidelite, expirationJours: number, maintenant = Date.now()) {
+  // Les débits consomment les crédits les plus anciens avant le calcul d'expiration.
   if (!Number.isInteger(expirationJours) || expirationJours <= 0 || compte.points <= 0) return false;
   const limiteMs = expirationJours * 86_400_000;
   const credits: { le: number; restant: number }[] = [];

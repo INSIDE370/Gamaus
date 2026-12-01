@@ -1,3 +1,4 @@
+// Écran cuisine : répartit les commandes par étape, poste et niveau d’urgence.
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../composants/Bouton";
@@ -341,6 +342,7 @@ export function KitchenPage({ dansAdmin = false }: { dansAdmin?: boolean }) {
   }, []);
 
   const noter = useCallback((liste: CommandeEnregistree[]) => {
+    // Le premier chargement sert de référence ; seuls les arrivages suivants sont signalés.
     if (premier.current) {
       liste.forEach((commande) => vues.current.add(commande.cle));
       premier.current = false;
@@ -360,6 +362,7 @@ export function KitchenPage({ dansAdmin = false }: { dansAdmin?: boolean }) {
 
   const charger = useCallback(async (silencieux = false) => {
     if (enVol.current || touche.current) return;
+    // On évite de rafraîchir pendant une action cuisine pour ne pas écraser son résultat.
     enVol.current = true;
     try {
       const reponse = await fetch(dansAdmin ? "/api/admin/cuisine" : "/api/cuisine/commandes", { cache: "no-store" });
@@ -456,6 +459,7 @@ export function KitchenPage({ dansAdmin = false }: { dansAdmin?: boolean }) {
   }
 
   async function demanderStatut(cle: string, statut: StatutCommande) {
+    // Une annulation demande une seconde action, contrairement aux étapes normales de préparation.
     if (statut === "annulee" && annulation !== cle) {
       setAnnulation(cle);
       return;
@@ -545,6 +549,7 @@ export function KitchenPage({ dansAdmin = false }: { dansAdmin?: boolean }) {
   }, [commandes, restaurant, historique, mode, recherche, poste, seuils, maintenant]);
 
   const parColonne = useMemo(() => {
+    // Chaque statut métier est projeté dans la colonne opérationnelle correspondante.
     const groupes: Record<ColonneKds, CommandeEnregistree[]> = {
       a_preparer: [],
       en_preparation: [],

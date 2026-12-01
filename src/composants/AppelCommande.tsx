@@ -1,3 +1,4 @@
+/** Présente les différents modes de commande et leurs avantages. */
 import { restaurant } from "../donnees/restaurant";
 import { useCart } from "../hooks/usePanier";
 

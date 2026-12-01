@@ -1,3 +1,5 @@
+// Fiches des restaurants et horaires propres à chaque adresse.
+// Les données publiées peuvent mettre à jour ces valeurs au démarrage.
 import type { DayHours } from "./horairesOuverture";
 import { openingHours } from "./horairesOuverture";
 import { restaurant } from "./restaurant";
@@ -8,6 +10,7 @@ export function poserLieux(liste: Spot[]) {
     if (index < 0 || !recu.street || !recu.phoneDisplay || !Array.isArray(recu.hours)) continue;
     spots[index] = { ...spots[index], ...recu, id: spots[index].id, city: spots[index].city };
   }
+  // Aulnay reste la fiche historique utilisée par les données globales.
   const aulnay = spots.find((spot) => spot.id === "aulnay-sous-bois");
   if (!aulnay) return;
   restaurant.phoneDisplay = aulnay.phoneDisplay;

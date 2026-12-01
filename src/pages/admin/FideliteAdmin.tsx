@@ -1,3 +1,4 @@
+// Administration de la fidélité : barème, récompenses, comptes clients et ajustements de points.
 import { useEffect, useState, type FormEvent } from "react";
 import { products } from "../../donnees/plats";
 import { programmeParDefaut, type ProgrammeFidelite, type RecompenseFidelite } from "../../donnees/fidelite";
@@ -61,6 +62,7 @@ export function FideliteAdmin() {
   const [detail, setDetail] = useState<CompteAdmin | null>(null);
 
   async function chargerClients(q = recherche) {
+    // La recherche recharge à la fois les comptes visibles et les indicateurs du programme.
     const reponse = await fetch(`/api/admin/fidelite?q=${encodeURIComponent(q)}`, { cache: "no-store" });
     const corps = (await reponse.json()) as { comptes?: CompteAdmin[]; stats?: Stats; message?: string };
     if (!reponse.ok) {
@@ -102,6 +104,7 @@ export function FideliteAdmin() {
 
   async function enregistrer(event: FormEvent) {
     event.preventDefault();
+    // Le barème est contrôlé avant d’être regroupé avec les autres réglages du site.
     const euro = entier(pointsParEuro, 0, 10);
     const ligne = entier(bonusEnLigne, 0, 100);
     const avis = entier(bonusAvis, 0, 100);

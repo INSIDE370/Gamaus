@@ -1,3 +1,4 @@
+// Page de contact : rassemble les coordonnées des restaurants et prépare la prise de contact.
 import { useState, type FormEvent } from "react";
 import { spots } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";
@@ -40,6 +41,7 @@ export function ContactPage() {
   function onSubmit(event: FormEvent) {
     event.preventDefault();
     setErreur("");
+    // Le champ invisible écarte les robots avant de préparer le message du client.
     if (estSpamHoneypot(honeypot)) {
       setErreur("Envoi refusé.");
       return;

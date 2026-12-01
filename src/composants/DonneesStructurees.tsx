@@ -1,3 +1,4 @@
+/** Données structurées du restaurant et de sa carte pour les moteurs de recherche. */
 import { openingHours } from "../donnees/horairesOuverture";
 import { useCatalogue } from "../hooks/useCarte";
 import { restaurant } from "../donnees/restaurant";

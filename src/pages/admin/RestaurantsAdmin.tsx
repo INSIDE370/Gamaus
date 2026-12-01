@@ -1,3 +1,4 @@
+// Gestion des restaurants : coordonnées et horaires répercutés sur le site public.
 import { useEffect, useState, type FormEvent } from "react";
 import { spots, type Spot } from "../../donnees/lieux";
 import { ficheDepuis, type HoraireSaisi } from "../../donnees/lieuxPublique";
@@ -56,6 +57,7 @@ export function RestaurantsAdmin() {
   async function enregistrer(event: FormEvent) {
     event.preventDefault();
     if (!ouvert) return;
+    // Le serveur renvoie la fiche normalisée qui remplace celle affichée localement.
     setEnvoi(true);
     setMessage("");
     try {

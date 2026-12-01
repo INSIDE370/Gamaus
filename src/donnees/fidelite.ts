@@ -1,3 +1,5 @@
+// Règles et paliers du programme de fidélité.
+// Les fonctions ci-dessous calculent les remises et les points affichés au client.
 export const rewards = [
   { at: 50, name: "Dessert offert", detail: "Le tiramisu" },
   { at: 100, name: "Pastels offerts", detail: "Les pastels de la carte" },
@@ -48,6 +50,7 @@ export const programmeParDefaut: ProgrammeFidelite = {
   })),
 };
 
+// La remise click & collect est appliquée avant le calcul des points.
 export function orderTotals(subtotal: number, fulfillment: "livraison" | "emporter" | "surplace", rate = pickupDiscountRate) {
   const discount = fulfillment === "emporter" && rate > 0 ? Math.round(subtotal * rate * 100) / 100 : 0;
   const total = Math.round((subtotal - discount) * 100) / 100;
@@ -77,6 +80,7 @@ export function pointsAttendus(
   paiementEnLigne: boolean,
 ) {
   if (!programme.actif) return 0;
+  // Les frais de livraison peuvent être exclus de l'assiette de fidélité.
   const base = programme.exclureFraisLivraison ? totalPlats : totalPlats + fraisLivraison;
   if (base + 1e-9 < programme.minimumCommande) return 0;
   const gagnes = Math.max(0, Math.floor(base)) * programme.pointsParEuro;

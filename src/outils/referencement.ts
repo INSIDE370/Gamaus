@@ -1,3 +1,4 @@
+// Synchronisation des métadonnées de référencement avec la page affichée.
 import { useEffect } from "react";
 
 const descriptionTag = () => document.querySelector('meta[name="description"]');

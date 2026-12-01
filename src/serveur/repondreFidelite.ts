@@ -1,3 +1,4 @@
+// API publique d'activation et d'utilisation du programme de fidélité.
 import { lireReglages } from "./serviceRestaurant";
 import {
   activerCompte,
@@ -20,6 +21,7 @@ export async function repondreFidelite(
   depot: DepotFidelite,
   lireReglagesBrut: () => Promise<unknown>,
 ) {
+  // L'expiration est appliquée avant toute lecture ou modification du compte.
   const programme = lireReglages(await lireReglagesBrut()).fidelite;
   const url = new URL(requete.url);
   const stock = await appliquerExpirationDepot(depot, programme);

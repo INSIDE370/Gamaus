@@ -1,3 +1,4 @@
+// Comptoir de commande : associe la carte filtrable au panier sur un même écran.
 import { useState } from "react";
 import { CategoryFilter } from "../composants/FiltreCategories";
 import { ProductGrid } from "../composants/GrillePlats";

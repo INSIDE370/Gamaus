@@ -1,3 +1,4 @@
+// Conditions générales de vente applicables aux commandes passées sur le site.
 import { Link } from "react-router-dom";
 import { restaurant } from "../donnees/restaurant";
 import { usePageMeta } from "../outils/referencement";

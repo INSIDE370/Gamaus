@@ -1,3 +1,4 @@
+// Contrats TypeScript des dépôts persistants utilisés côté serveur.
 export type DepotCommandes = {
   lire: (cle: string) => Promise<unknown>;
   ecrire: (cle: string, commande: unknown) => Promise<void>;

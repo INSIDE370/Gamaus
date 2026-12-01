@@ -1,3 +1,4 @@
+// Pages des restaurants : affiche les adresses, horaires et informations propres à chaque établissement.
 import { Link, useParams } from "react-router-dom";
 import { OpeningHours } from "../composants/HorairesOuverture";
 import { Button } from "../composants/Bouton";

@@ -4,6 +4,8 @@ import type { CommandeEnregistree, ModeReception } from "../outils/calculCommand
 import { fraisPaiementParDefaut, lireFraisPaiement, type ReglagesFraisPaiement } from "../outils/fraisPaiement";
 import { jourSemaineFrance, midiFrance } from "../outils/horaires";
 
+// Règles d'exploitation communes à la commande, au devis public et à l'admin :
+// zones de livraison, distance, créneaux, promotions, paiement et fidélité.
 export type ZoneLivraison = {
   id: string;
   restaurantId: string;
@@ -165,6 +167,8 @@ export function completerCommande(
   reglages: ReglagesService,
   km?: number | null,
 ): { ok: true; commande: CommandeEnregistree; reserver: boolean } | { ok: false; message: string } {
+  // Les frais de livraison sont exclusifs : soit une zone postale, soit une distance
+  // routière calculée. Le mode "aucun" conserve des frais à zéro.
   let frais = 0;
   if (commande.fulfillment === "livraison" && reglages.livraison.mode === "zones") {
     const code = codePostal(commande.adresse);
@@ -191,6 +195,7 @@ export function completerCommande(
       return { ok: false, message: "Ce créneau est fermé." };
     }
   }
+  // La remise click & collect précède les frais de livraison dans le total final.
   const pourcent = commande.fulfillment === "emporter" && reglages.promotion.actif ? reglages.promotion.pourcent : 0;
   const remise = Math.round(commande.sousTotal * (pourcent / 100) * 100) / 100;
   const total = Math.round((commande.sousTotal - remise + frais) * 100) / 100;
@@ -232,6 +237,8 @@ export function creneauxDuJour(restaurantId: string, jour: string, reglages: Reg
 }
 
 export async function reserverCreneau(depot: DepotReservations, clef: string, cle: string, capacite: number) {
+  // Écriture optimiste : si l'ETag a bougé entre lecture et écriture, on relit la
+  // capacité disponible. La clé de commande rend aussi la réservation idempotente.
   for (let essai = 0; essai < 5; essai += 1) {
     const etat = await depot.lire();
     const liste = etat.prises[clef] ?? [];
@@ -289,6 +296,8 @@ export async function appliquerService(
   reservations: DepotReservations,
   kilometres?: (adresse: string, restaurantId: string) => Promise<number | null>,
 ) {
+  // La distance n'est demandée au fournisseur cartographique que pour une livraison
+  // configurée dans ce mode, afin de ne pas ralentir les autres commandes.
   let km: number | null = null;
   if (commande.fulfillment === "livraison" && reglages.livraison.mode === "distance") {
     km = kilometres && commande.adresse ? await kilometres(commande.adresse, commande.restaurantId) : null;

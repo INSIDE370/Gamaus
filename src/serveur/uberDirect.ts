@@ -1,6 +1,8 @@
 const JETON = "https://auth.uber.com/oauth/v2/token";
 const API = "https://api.uber.com/v1/customers";
 
+// Client minimal Uber Direct : authentification serveur à serveur, devis de course,
+// puis création ferme de la livraison avec les coordonnées client et restaurant.
 export type AccesUber = { clientId: string; clientSecret: string; customerId: string };
 
 export function uberOuvert(acces: AccesUber) {
@@ -31,6 +33,8 @@ export async function creerLivraisonUber(
   const token = await jeton(acces, appel);
   if (!token) return { ok: false as const, message: "Uber Direct n'a pas ouvert de session." };
   const client = acces.customerId.trim();
+  // Le devis vérifie d'abord la desserte et fournit l'identifiant exigé pour créer
+  // la course. Aucun coursier n'est engagé tant que l'appel deliveries n'a pas réussi.
   const devis = await appel(`${API}/${client}/delivery_quotes`, {
     method: "POST",
     headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },

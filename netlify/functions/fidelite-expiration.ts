@@ -1,3 +1,4 @@
+// Tâche quotidienne d'expiration des points de fidélité.
 import { lireReglages } from "../../src/serveur/serviceRestaurant";
 import { appliquerExpirationDepot } from "../../src/serveur/fideliteComptes";
 import { fideliteNetlify, reglagesNetlify } from "./depotService";

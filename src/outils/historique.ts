@@ -1,3 +1,4 @@
+// Historique local des commandes consultées sur cet appareil.
 import type { VueFacture } from "./calculCommande";
 
 const CLE = "gamaus-historique";
@@ -20,6 +21,7 @@ export function lireHistorique() {
 }
 
 export function memoriserFacture(facture: VueFacture) {
+  // La version la plus récente d'une commande remplace l'ancienne.
   const suite = [facture, ...lireHistorique().filter((item) => item.cle !== facture.cle)].slice(0, 40);
   localStorage.setItem(CLE, JSON.stringify(suite));
   window.dispatchEvent(new Event(EVENEMENT));

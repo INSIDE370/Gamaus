@@ -1,3 +1,4 @@
+/** Fiche détaillée d’un plat et modale de configuration avant ajout au panier. */
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { categories } from "../donnees/categories";
@@ -175,6 +176,7 @@ export function ProductModal() {
 
   useEffect(() => {
     if (!product) return;
+    // La modale garde le focus en son sein puis le rend à l’élément précédent.
     const previous = document.activeElement as HTMLElement | null;
     const root = dialogRef.current;
     const getItems = () =>

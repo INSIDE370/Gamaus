@@ -1,3 +1,5 @@
+// Gère le panier, le mode de service et le restaurant choisis par le client.
+// Les préférences sont conservées dans le navigateur entre deux visites.
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { getProduct } from "../donnees/plats";
 import { spots } from "../donnees/lieux";
@@ -48,6 +50,7 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 
 function lineKey(productId: string, options: SelectedOption[]) {
+  // L'ordre des options ne doit pas créer deux lignes pour le même plat.
   const normalized = [...options].sort((left, right) => left.groupId.localeCompare(right.groupId));
   return `${productId}::${normalized.map((option) => `${option.groupId}:${option.choiceId}`).join("|")}`;
 }
@@ -58,6 +61,7 @@ function readStoredLines(): CartLine[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as CartLine[];
     if (!Array.isArray(parsed)) return [];
+    // On ignore les anciennes lignes dont le produit n'existe plus.
     return parsed.filter((line) => line.productId && line.quantity > 0 && getProduct(line.productId));
   } catch {
     return [];
@@ -117,6 +121,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Chaque évolution du panier est enregistrée pour la prochaine visite.
     localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
   }, [lines]);
 
@@ -137,6 +142,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setDevis(null);
       return;
     }
+    // Le devis est redemandé dès que l'adresse ou le restaurant change.
     const controleur = new AbortController();
     void fetch("/api/service/devis", {
       method: "POST",

@@ -1,3 +1,4 @@
+// Espace fidélité client : activation du compte, solde de points et récompenses disponibles.
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { nextReward, pointsMessage } from "../donnees/fidelite";
@@ -37,6 +38,7 @@ export function LoyaltyPage() {
 
   async function activer(event: FormEvent) {
     event.preventDefault();
+    // Le numéro de téléphone relie les commandes au même compte fidélité.
     setEnvoi(true);
     setNoted("");
     const erreur = await loyalty.activer(telephone, nom, birthday || undefined);

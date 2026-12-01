@@ -1,3 +1,4 @@
+/** Coordonnées du restaurant, horaires et principaux appels à l’action. */
 import { restaurant } from "../donnees/restaurant";
 import { Button } from "./Bouton";
 import { OpeningHours } from "./HorairesOuverture";

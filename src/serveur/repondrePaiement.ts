@@ -7,6 +7,8 @@ import { appliquerConfirmation, centimesDepuisEuros, lireEvenement, marquerPaiem
 import { enrichirRecompenseCommande, synchroniserCommandePayee, type DepotFidelite } from "./fideliteComptes";
 import { appliquerService, type DepotReservations, type ReglagesService } from "./serviceRestaurant";
 
+// Orchestration Stripe Checkout. La commande est recalculée côté serveur avant
+// l'ouverture d'une session, puis confirmée uniquement depuis une session Stripe cohérente.
 export type DepotPaiement = {
   lire: (cle: string) => Promise<CommandeEnregistree | null>;
   ecrire: (cle: string, commande: CommandeEnregistree) => Promise<void>;
@@ -95,6 +97,8 @@ async function enregistrerPaiementConfirme(
   service?: ServicePaiement,
   carte?: CartePaiement | null,
 ) {
+  // Cette étape est idempotente : un webhook rejoué ne recrédite ni la commande
+  // ni le compte fidélité, mais peut encore compléter les informations de carte.
   const resultat = appliquerConfirmation(commande, sessionId, carte);
   let suivante = resultat.commande;
   if (!resultat.deja && service?.fidelite) {
@@ -136,6 +140,8 @@ async function ouvrirSession(requete: Request, depot: DepotPaiement, secrets: Se
   const centimes = centimesDepuisEuros(avecFrais.total);
   if (centimes == null) return reponse({ message: "Ce montant ne peut pas être encaissé en ligne." }, 400);
 
+  // La clé de commande vient du client mais respecte un UUID ; elle sert à retrouver
+  // une tentative en cours sans créer plusieurs pages de paiement pour le même panier.
   const existante = await depot.lire(preparee.commande.cle);
   if (existante?.payee) return reponse({ message: "Cette commande est déjà payée.", numero: existante.numero }, 409);
   if (existante?.paiement === "en_attente" && existante.stripeSessionUrl && existante.total === avecFrais.total) {
@@ -155,6 +161,8 @@ async function ouvrirSession(requete: Request, depot: DepotPaiement, secrets: Se
 
   const description = commande.lines.map((ligne) => `${ligne.quantity} × ${ligne.nom}`).join(", ").slice(0, 500);
   const stripe = new Stripe(secrets.secret);
+  // Stripe reçoit une ligne globale : le détail complet reste dans notre commande,
+  // tandis que le montant transmis est celui recalculé et converti en centimes.
   const session = await stripe.checkout.sessions.create(
     {
       mode: "payment",
@@ -205,6 +213,7 @@ async function confirmerSiPaye(depot: DepotPaiement, secrets: SecretsPaiement, s
   if (!session.cle) return { statut: 404, corps: { message: "Cette commande est introuvable." } };
   const commande = await depot.lire(session.cle);
   if (!commande) return { statut: 404, corps: { message: "Cette commande est introuvable." } };
+  // On recoupe montant, devise, référence et état payé avant toute bascule métier.
   const correspond = sessionCorrespond(session, commande);
   if (!correspond.ok) {
     return {
@@ -252,6 +261,8 @@ async function recevoirWebhook(requete: Request, depot: DepotPaiement, secrets: 
   if (!secretWebhook(secrets.webhook) || !cleTest(secrets.secret)) {
     return reponse({ message: "Le paiement en ligne n'est pas ouvert." }, 503);
   }
+  // Le corps brut est indispensable : le parser JSON modifierait les octets signés
+  // et ferait échouer la vérification cryptographique du webhook.
   const signature = requete.headers.get("stripe-signature") ?? "";
   const corps = await requete.text();
   if (!signature || corps.length > 200_000) return reponse({ message: "La notification est invalide." }, 400);
@@ -260,6 +271,8 @@ async function recevoirWebhook(requete: Request, depot: DepotPaiement, secrets: 
   if (!lu.ok) return reponse({ message: lu.message }, lu.statut);
   const evenement = lu.evenement;
   if (evenement.type === "checkout.session.completed" || evenement.type === "checkout.session.async_payment_succeeded") {
+    // On relit la session chez Stripe pour récupérer l'état le plus frais et la carte,
+    // tout en gardant l'objet du webhook comme repli si l'appel réseau échoue.
     const brute = evenement.data.object as Stripe.Checkout.Session;
     const session = observer(
       await stripe.checkout.sessions.retrieve(brute.id, { expand: ["payment_intent.payment_method"] }).catch(() => brute),

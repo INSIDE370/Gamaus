@@ -6,6 +6,8 @@ import path from "node:path";
 import { defineConfig, loadEnv, type ViteDevServer } from "vite";
 import { depotAvis, depotCarte, depotCommandes, depotFidelite, depotLieux, depotReglages, depotReservations, depotUtilisateurs } from "./src/serveur/baseDonnees.mjs";
 
+// Le serveur Vite reproduit les routes Netlify en local avec les mêmes services
+// métier, mais en s'appuyant sur le dépôt SQLite de développement.
 let filePromise = Promise.resolve();
 
 function enFile<T>(tache: () => Promise<T>) {
@@ -22,6 +24,7 @@ function depotFichier() {
 }
 
 function enTetes(requete: IncomingMessage) {
+  // Seuls les en-têtes utiles aux sessions et à Stripe sont transférés vers Request.
   const headers = new Headers();
   if (typeof requete.headers.cookie === "string") headers.set("cookie", requete.headers.cookie);
   const type = requete.headers["content-type"];
@@ -119,6 +122,8 @@ async function rembourserStripe(commande: { payee?: boolean; stripeSessionId?: s
 }
 
 function apiLocale(serveur: ViteDevServer) {
+  // Ces middlewares gardent le développement local aligné sur les fonctions Netlify ;
+  // ils ne font que convertir les requêtes Node vers les handlers Web standard.
   serveur.middlewares.use("/api/commande", (requete, reponse) => {
     if (requete.method !== "POST") {
       terminer(reponse, 405, "Méthode refusée.");

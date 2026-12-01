@@ -1,3 +1,5 @@
+// Catalogue de référence des plats, menus, accompagnements et boissons.
+// Il sert aussi de repli lorsque la carte publiée n'est pas disponible.
 import type { Product } from "../modeles";
 
 const sidePlate = {
@@ -483,6 +485,7 @@ for (const product of products) {
   if (product.pricePickup != null) product.priceOnsite = product.pricePickup;
 }
 
+// La carte courante permet de servir les retouches publiées sans perdre le catalogue de repli.
 let carteCourante: Product[] | null = null;
 
 export function publierProduits(liste: Product[] | null) {

@@ -1,3 +1,4 @@
+// Page d’accueil : présente l’univers GAMAUS et guide vers la carte et la commande.
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getProduct } from "../donnees/plats";
@@ -355,7 +356,7 @@ export function HomePage() {
       <div className="marquee green" aria-hidden="true">
         <div className="track">
           {[0, 1, 2, 3].flatMap((round) =>
-            ["Aulnay-sous-Bois", "Drancy", "Seine-Saint-Denis"].map((word) => <span key={`${round}-${word}`}>{word}</span>),
+            ["Aulnay-sous-Bois", "Drancy"].map((word) => <span key={`${round}-${word}`}>{word}</span>),
           )}
         </div>
       </div>

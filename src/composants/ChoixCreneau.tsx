@@ -1,3 +1,4 @@
+/** Sélecteur de créneau immédiat ou planifié selon les disponibilités du restaurant. */
 import { useEffect, useMemo, useState } from "react";
 
 type Creneau = { heure: string; restant: number; ouvert: boolean };
@@ -106,6 +107,7 @@ export function ChoixCreneau({
           setCreneaux(liste);
           return;
         }
+        // Pour aujourd’hui, les créneaux déjà passés restent visibles mais indisponibles.
         const maintenant = heureParis();
         setCreneaux(liste.map((creneau) => (creneau.heure <= maintenant ? { ...creneau, ouvert: false } : creneau)));
       })

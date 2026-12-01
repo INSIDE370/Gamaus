@@ -2,6 +2,8 @@ import { getStore } from "@netlify/blobs";
 import { lireFacture } from "../../src/serveur/enregistrerCommande";
 import type { CommandeEnregistree } from "../../src/outils/calculCommande";
 
+// Lecture publique d'une commande sous forme de facture filtrée. Les en-têtes
+// interdisent la mise en cache et l'indexation de ces données client.
 export default async (requete: Request) => {
   if (requete.method !== "GET") {
     return Response.json({ message: "Méthode refusée." }, { status: 405 });

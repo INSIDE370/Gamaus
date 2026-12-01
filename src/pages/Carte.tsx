@@ -1,3 +1,4 @@
+// Page de la carte : filtre les produits et reprend le mode de service choisi dans l’URL.
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "../composants/Bouton";
@@ -16,6 +17,7 @@ export function MenuPage() {
   const service = params.get("service");
 
   useEffect(() => {
+    // Le lien d’entrée peut présélectionner livraison, retrait ou service sur place.
     if (service === "livraison" || service === "emporter" || service === "surplace") setFulfillment(service);
   }, [service, setFulfillment]);
 

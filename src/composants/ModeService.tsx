@@ -1,3 +1,4 @@
+/** Sélecteur du mode de réception qui pilote tarifs et étapes de commande. */
 import { useCart, type Fulfillment } from "../hooks/usePanier";
 
 const modes: { id: Fulfillment; label: string; detail: (remise: number) => string }[] = [

@@ -1,3 +1,4 @@
+/** Carte réutilisable pour afficher un avis client et sa note. */
 import type { Review } from "../modeles";
 
 export function ReviewCard({ review, compact = false }: { review: Review; compact?: boolean }) {

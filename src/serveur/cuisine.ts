@@ -1,3 +1,4 @@
+// API de l'écran cuisine : authentification et progression des commandes.
 import { statutsCommande, type CommandeEnregistree, type StatutCommande } from "../outils/calculCommande";
 import { synchroniserAnnulationFidelite, type DepotFidelite } from "./fideliteComptes";
 import { statutCuisine } from "./reglesPaiement";
@@ -148,6 +149,7 @@ export async function repondreCuisine(
   reservations?: DepotReservations,
   fidelite?: DepotFidelite,
 ) {
+  // Le code cuisine ouvre une session courte avant tout accès aux commandes.
   const code = codeUtilisable(codeBrut);
   if (!code) return fermee();
   const action = actionDe(requete);

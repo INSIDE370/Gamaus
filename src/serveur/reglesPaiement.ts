@@ -1,5 +1,7 @@
 import type { CartePaiement, CommandeEnregistree, EtatPaiement, StatutCommande } from "../outils/calculCommande";
 
+// Fonctions pures du paiement : elles recoupent les données Stripe avec la commande
+// enregistrée et encadrent les changements d'état visibles par la cuisine.
 export type SessionObservee = {
   id: string;
   payment_status: string;
@@ -15,6 +17,7 @@ export function centimesDepuisEuros(total: number) {
 }
 
 export function sessionCorrespond(session: SessionObservee, commande: Pick<CommandeEnregistree, "cle" | "total">) {
+  // Une session n'est valable que si montant, devise, référence et état concordent.
   const centimes = centimesDepuisEuros(commande.total);
   if (centimes == null || session.amount_total !== centimes) return { ok: false as const, raison: "montant" };
   if (session.currency !== "eur") return { ok: false as const, raison: "devise" };

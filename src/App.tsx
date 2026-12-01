@@ -1,3 +1,5 @@
+// Assemble les contextes globaux et les routes du site GAMAUS.
+// Les pages publiques partagent ainsi le catalogue, le panier et la fidélité.
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { Layout } from "./composants/Cadre";
 import { CatalogueProvider } from "./hooks/useCarte";
@@ -48,6 +50,7 @@ function NotFound() {
 
 export default function App() {
   return (
+    /* Les fournisseurs englobent le routeur pour rester disponibles sur toutes les pages. */
     <CatalogueProvider>
     <CartProvider>
       <LoyaltyProvider>

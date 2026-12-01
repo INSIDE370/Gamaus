@@ -1,3 +1,4 @@
+// Fonction Netlify exposant les réglages, créneaux et devis de service.
 import { publierLieux } from "../../src/donnees/lieuxPublique";
 import { repondreService } from "../../src/serveur/repondreService";
 import { lieuxNetlify, reglagesNetlify, reservationsNetlify } from "./depotService";

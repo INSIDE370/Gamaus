@@ -1,3 +1,4 @@
+/** Cloche de suivi qui relaie les changements d’état envoyés par la cuisine. */
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -39,6 +40,7 @@ export function ClocheSuivi({ tonClair: _tonClair = false }: { tonClair?: boolea
 
   useEffect(() => {
     let ignore = false;
+    // Le suivi est rafraîchi régulièrement, sauf lorsque l’onglet est masqué.
     const tour = async () => {
       if (document.visibilityState === "hidden") return;
       await rafraichirSuivis();

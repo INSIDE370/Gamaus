@@ -1,3 +1,5 @@
+// Validation des retouches de carte reçues depuis l'administration.
+// La carte publiée reste adossée au catalogue local pour éviter les données inconnues.
 import type { Category, Product } from "../modeles";
 import { categories } from "./categories";
 import { getProduct, products } from "./plats";
@@ -68,6 +70,7 @@ export function lireStock(brut: unknown): RetouchePlat[] {
   });
 }
 
+// On conserve l'ordre reçu puis on ajoute les catégories absentes.
 export function lireOrdre(brut: unknown): string[] {
   const connus = categories.map((categorie) => categorie.id);
   const recu = brut && typeof brut === "object" && "ordre" in brut && Array.isArray(brut.ordre)
@@ -88,6 +91,7 @@ export function publierCategories(brut: unknown): Category[] {
 
 export function publierCarte(brut: unknown): Product[] {
   const retouches = new Map(lireStock(brut).map((retouche) => [retouche.id, retouche]));
+  // Chaque retouche valide est fusionnée avec la fiche complète du catalogue.
   return products.map((product) => {
     const retouche = retouches.get(product.id);
     if (!retouche) return product;

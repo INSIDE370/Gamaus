@@ -1,3 +1,5 @@
+// Sélection de plats mise en avant dans la galerie du restaurant.
+// Chaque entrée s'appuie sur une famille visuelle du catalogue.
 import type { Visual } from "../modeles";
 
 export type GalleryItem = {

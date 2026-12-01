@@ -1,3 +1,4 @@
+/** Grille de plats avec une variante compacte et un état vide. */
 import type { Product } from "../modeles";
 import { ProductCard } from "./CartePlat";
 

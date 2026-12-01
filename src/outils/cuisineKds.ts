@@ -2,6 +2,8 @@ import { categories } from "../donnees/categories";
 import { getProduct } from "../donnees/plats";
 import type { CommandeEnregistree, LigneEnregistree, ModeReception, StatutCommande } from "./calculCommande";
 
+// Helpers de l'écran cuisine : classement par poste, urgence et prochaine action.
+// Ils restent sans effet de bord, hormis la sauvegarde locale des seuils d'alerte.
 export type PrioriteKds = "normal" | "attention" | "urgent";
 export type ColonneKds = "a_preparer" | "en_preparation" | "pretes" | "en_livraison" | "terminees";
 export type PosteKds = "grillades" | "fritures" | "accompagnements" | "boissons" | "desserts";

@@ -5,6 +5,8 @@ import { publierCarte } from "../../src/donnees/cartePublique";
 import { publierLieux } from "../../src/donnees/lieuxPublique";
 import { carteNetlify, lieuxNetlify, reglagesNetlify, reservationsNetlify } from "./depotService";
 
+// Commande espèces côté Netlify : la carte et les lieux publiés sont relus avant
+// chaque calcul pour ne jamais faire confiance aux prix envoyés par le navigateur.
 export default async (requete: Request) => {
   if (requete.method !== "POST") {
     return Response.json({ message: "Méthode refusée." }, { status: 405 });

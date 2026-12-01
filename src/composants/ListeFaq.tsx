@@ -1,3 +1,4 @@
+/** Liste de questions-réponses dépliables, numérotées pour faciliter le repérage. */
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
     <ul className="overflow-hidden border-2 border-ink bg-paper">

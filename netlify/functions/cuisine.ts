@@ -1,9 +1,11 @@
+// Fonction Netlify reliant l'écran cuisine aux commandes persistées.
 import { getStore } from "@netlify/blobs";
 import type { CommandeEnregistree } from "../../src/outils/calculCommande";
 import { repondreCuisine } from "../../src/serveur/cuisine";
 import { fideliteNetlify, reservationsNetlify } from "./depotService";
 
 async function lister() {
+  // Une entrée illisible ne doit pas bloquer l'affichage des autres commandes.
   const stock = getStore("commandes");
   const { blobs } = await stock.list();
   const commandes: CommandeEnregistree[] = [];

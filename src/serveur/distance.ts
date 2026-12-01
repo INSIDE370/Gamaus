@@ -1,5 +1,7 @@
 type Appel = typeof fetch;
 
+// Intégration OpenRouteService : géocodage des deux adresses, puis distance
+// réellement parcourue en voiture. On ne facture pas sur une distance à vol d'oiseau.
 function coordonnees(json: unknown) {
   const feature = (json as { features?: { geometry?: { coordinates?: unknown } }[] })?.features?.[0];
   const coordinates = feature?.geometry?.coordinates;
@@ -47,6 +49,8 @@ export async function adresseDepuisPosition(lat: number, lon: number, cle: strin
 
 export async function distanceOpenRoute(origine: string, destination: string, cle: string, appel: Appel = fetch) {
   if (!cle.trim()) return { ok: false as const, message: "La distance routière n'est pas calculée." };
+  // Le premier résultat est retenu pour chaque adresse ; toute réponse incomplète
+  // est considérée comme non exploitable plutôt que d'inventer une distance.
   const geocoder = async (texte: string) => {
     const url = new URL("https://api.openrouteservice.org/geocode/search");
     url.searchParams.set("text", texte);

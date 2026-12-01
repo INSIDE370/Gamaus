@@ -1,3 +1,4 @@
+// Gestion de l’équipe : comptes, rôles et périmètre d’accès aux restaurants.
 import { useEffect, useState, type FormEvent } from "react";
 import { spots } from "../../donnees/lieux";
 import { rolesAdmin, type RoleAdmin, useSessionAdmin } from "./session";
@@ -64,6 +65,7 @@ export function EquipeAdmin() {
 
   async function enregistrer(event: FormEvent) {
     event.preventDefault();
+    // La présence d’un identifiant distingue la création de la modification.
     setEnvoi(true);
     setMessage("");
     try {

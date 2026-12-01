@@ -1,3 +1,4 @@
+/** Repère visuel des principales étapes du parcours de commande. */
 import { Link } from "react-router-dom";
 
 const steps = [

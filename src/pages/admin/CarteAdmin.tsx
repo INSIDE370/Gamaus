@@ -1,3 +1,4 @@
+// Administration de la carte : modification des produits, prix et catégories publiés.
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { categories } from "../../donnees/categories";
 import { products } from "../../donnees/plats";
@@ -52,6 +53,7 @@ export function ProduitsAdmin() {
   async function enregistrer(event: FormEvent) {
     event.preventDefault();
     if (!ouvert) return;
+    // L’enregistrement serveur devient la nouvelle référence pour la carte publique.
     setEnvoi(true);
     setMessage("");
     try {

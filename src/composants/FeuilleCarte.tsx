@@ -1,3 +1,4 @@
+/** Carte complète organisée en sections par catégorie de plats. */
 import { useCatalogue } from "../hooks/useCarte";
 import type { Product } from "../modeles";
 import { ProductCard } from "./CartePlat";

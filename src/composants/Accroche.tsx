@@ -1,3 +1,4 @@
+/** Accroche de la page d’accueil, avec l’offre phare et les accès à la commande. */
 import { useNavigate } from "react-router-dom";
 import { getProduct } from "../donnees/plats";
 import { spots } from "../donnees/lieux";

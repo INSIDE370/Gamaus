@@ -1,3 +1,4 @@
+/** Regroupe les tarifs identiques et précise les modes de service concernés. */
 import type { Product } from "../modeles";
 import { formatPrice } from "../outils/prix";
 

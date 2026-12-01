@@ -1,3 +1,4 @@
+// Contexte de session partagé par les pages d’administration et leurs contrôles d’accès.
 import { createContext, useContext } from "react";
 
 export type RoleAdmin = "owner" | "admin" | "manager" | "staff";

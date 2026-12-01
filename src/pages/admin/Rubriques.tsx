@@ -1,3 +1,4 @@
+// Décrit les rubriques administratives et applique les restrictions liées au rôle de l’équipe.
 import type { ReactNode } from "react";
 import { useSessionAdmin } from "./session";
 

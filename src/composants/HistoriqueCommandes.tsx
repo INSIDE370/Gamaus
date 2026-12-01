@@ -1,3 +1,4 @@
+/** Historique local des commandes, avec accès au suivi et à la facture PDF. */
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { VueFacture } from "../outils/calculCommande";

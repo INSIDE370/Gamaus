@@ -1,3 +1,4 @@
+// Tableau de bord administratif : synthèse des commandes, encaissements et tendances de la période.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { formatPrice } from "../../outils/prix";
@@ -82,6 +83,7 @@ export function VueEnsemble({ titre = "Vue d'ensemble" }: { titre?: string }) {
 
   useEffect(() => {
     const controleur = new AbortController();
+    // La période choisie est calculée côté serveur pour garder tous les indicateurs alignés.
     const params = new URLSearchParams({ preset });
     if (preset === "perso" && de && a) {
       params.set("de", de);

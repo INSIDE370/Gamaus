@@ -1,3 +1,4 @@
+/** Pied de page regroupant restaurants, navigation, réseaux et liens légaux. */
 import { Link } from "react-router-dom";
 import { spots } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";

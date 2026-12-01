@@ -1,3 +1,4 @@
+// Retour de paiement Stripe : vérifie la session, mémorise la facture et gère l’annulation.
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "../composants/Bouton";
@@ -34,6 +35,7 @@ export function PaymentSuccessPage() {
       setErreur("Ce lien de paiement est incomplet.");
       return;
     }
+    // Stripe reste la source de vérité : le panier n’est vidé qu’après confirmation du paiement.
     void (async () => {
       try {
         const reponse = await fetch(`/api/paiement/etat?session_id=${encodeURIComponent(sessionId)}`, { cache: "no-store" });
@@ -88,6 +90,7 @@ export function PaymentCancelPage() {
       setMessage("Le paiement a été annulé. La commande n'est pas payée.");
       return;
     }
+    // L’annulation informe le serveur afin de garder l’état de la commande cohérent.
     void (async () => {
       try {
         const reponse = await fetch(`/api/paiement/annulation?session_id=${encodeURIComponent(sessionId)}`, { method: "POST", cache: "no-store" });

@@ -1,3 +1,5 @@
+// Expose les plats de la carte courante, avec un filtre facultatif par catégorie.
+// Le résultat est recalculé seulement quand la carte ou le filtre change.
 import { useMemo } from "react";
 import { useCatalogue } from "./useCarte";
 

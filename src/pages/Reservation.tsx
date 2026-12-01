@@ -1,3 +1,4 @@
+// Demande de réservation : prépare les informations avant l’appel de confirmation au restaurant.
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { getSpot } from "../donnees/lieux";

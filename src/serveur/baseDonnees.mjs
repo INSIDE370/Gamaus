@@ -2,10 +2,14 @@ import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
+// Dépôt SQLite utilisé en développement local. Les objets métier restent stockés
+// en JSON, avec quelques colonnes dédiées pour les tris et recherches courants.
 const bases = new Map();
 const files = new Map();
 
 function exclusif(base, tache) {
+  // DatabaseSync est synchrone, mais les appels métier sont asynchrones. Cette file
+  // évite que deux écritures logiques se chevauchent sur la même base.
   const precedente = files.get(base) ?? Promise.resolve();
   const resultat = precedente.then(tache, tache);
   files.set(
@@ -42,6 +46,8 @@ function colonnes(commande) {
 }
 
 function importer(base) {
+  // Reprise ponctuelle des anciens fichiers JSON. Chaque famille n'est importée
+  // que si sa table cible est encore vide.
   const commandes = base.prepare("SELECT COUNT(*) AS n FROM commandes").get();
   if (commandes.n === 0) {
     const depot = lireJson(path.resolve(".commandes/commandes.json"), {});
@@ -91,6 +97,8 @@ function ouvrir(fichier, migrer) {
   if (deja) return deja;
   mkdirSync(path.dirname(cle), { recursive: true });
   const base = new DatabaseSync(cle);
+  // WAL limite les blocages entre lectures et écritures ; busy_timeout absorbe
+  // les petites pointes de concurrence pendant le service.
   base.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA busy_timeout = 5000;
@@ -163,6 +171,8 @@ export function depotUtilisateurs(fichier = fichierParDefaut(), options = {}) {
     ecrire: (utilisateurs) =>
       exclusif(base, async () => {
         const liste = Array.isArray(utilisateurs) ? utilisateurs : [];
+        // Le remplacement de l'équipe doit être atomique : aucun lecteur ne doit
+        // observer une liste vidée entre le DELETE et les INSERT.
         base.exec("BEGIN IMMEDIATE");
         try {
           base.exec("DELETE FROM utilisateurs");
@@ -291,6 +301,8 @@ export function depotReservations(fichier = fichierParDefaut(), options = {}) {
       }),
     ecrire: (etat, seulementSi) =>
       exclusif(base, async () => {
+        // La version joue le rôle d'ETag local. Si elle a changé depuis la lecture,
+        // le créneau est relu puis retenté par la couche service.
         base.exec("BEGIN IMMEDIATE");
         try {
           const ligne = base.prepare("SELECT version FROM reservation_etat WHERE id = 1").get();

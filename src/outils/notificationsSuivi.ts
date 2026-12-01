@@ -1,3 +1,4 @@
+// Notifications locales liées aux changements de statut des commandes.
 import type { StatutCommande, VueFacture } from "./calculCommande";
 import { estFacture, lireHistorique, memoriserFacture } from "./historique";
 
@@ -81,6 +82,7 @@ export function commandesASuivre() {
 }
 
 export async function rafraichirSuivis() {
+  // Seules les commandes récentes sont interrogées pour limiter les appels réseau.
   const cibles = lireHistorique().slice(0, 12);
   await Promise.all(
     cibles.map(async (facture) => {

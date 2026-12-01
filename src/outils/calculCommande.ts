@@ -4,6 +4,8 @@ import { getSpot, type Spot } from "../donnees/lieux";
 import { orderTotals } from "../donnees/fidelite";
 import type { Product, SelectedOption } from "../modeles";
 
+// Noyau de la commande : on valide ici tout ce qui vient du panier avant de
+// figer les libellés et les prix transmis à la cuisine, au paiement et à la facture.
 export type ModeReception = "livraison" | "emporter" | "surplace";
 
 export type Reglement = "en_ligne" | "especes";
@@ -106,6 +108,8 @@ function telephoneValide(valeur: string) {
   return chiffres.length >= 10 && chiffres.length <= 15;
 }
 
+// Le créneau est contrôlé avec les horaires du restaurant choisi, en heure de Paris.
+// La réservation de capacité proprement dite reste gérée côté serveur.
 function creneau(spot: Spot, fulfillment: ModeReception, date?: string, heure?: string) {
   const jour = date?.trim() ?? "";
   const horaire = heure?.trim() ?? "";
@@ -160,6 +164,8 @@ export function preparerCommande(demande: DemandeCommande, catalogue?: Product[]
     return { ok: false, statut: 400, message: "Le panier est vide." };
   }
 
+  // Les prix du navigateur ne sont jamais repris : chaque ligne est reconstruite
+  // depuis la carte serveur pour éviter un panier périmé ou un montant bricolé.
   const lines: LigneEnregistree[] = [];
   for (const line of demande.lines) {
     const product = trouver(line.productId);
@@ -190,6 +196,7 @@ export function preparerCommande(demande: DemandeCommande, catalogue?: Product[]
     });
   }
 
+  // Tous les montants sont arrondis au centime à la frontière du calcul.
   const sousTotal = Math.round(lines.reduce((total, line) => total + line.prixUnitaire * line.quantity, 0) * 100) / 100;
   const { discount, total } = orderTotals(sousTotal, fulfillment);
   const numero = `GM-${demande.cle.slice(0, 8).toUpperCase()}`;

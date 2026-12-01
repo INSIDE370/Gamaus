@@ -1,3 +1,4 @@
+/** Filtre horizontal des catégories de la carte, défilable sur mobile. */
 import { useCatalogue } from "../hooks/useCarte";
 
 export function CategoryFilter({ value, onChange }: { value: string; onChange: (id: string) => void }) {

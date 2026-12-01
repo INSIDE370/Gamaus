@@ -1,3 +1,4 @@
+/** Logo de la marque, disponible en version compacte et sur fond clair ou sombre. */
 type LogoProps = {
   compact?: boolean;
   tone?: "light" | "dark";

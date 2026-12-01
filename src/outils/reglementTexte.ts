@@ -1,3 +1,4 @@
+// Libellés clients pour le moyen de paiement et son état.
 import type { VueFacture } from "./calculCommande";
 
 const marques: Record<string, string> = {

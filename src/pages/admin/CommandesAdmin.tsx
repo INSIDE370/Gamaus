@@ -1,3 +1,4 @@
+// Administration des commandes : recherche, détail, encaissement, remboursement et suivi des statuts.
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { spots } from "../../donnees/lieux";
@@ -70,6 +71,7 @@ export function ListeCommandes() {
 
   useEffect(() => {
     const controleur = new AbortController();
+    // Les filtres sont traduits en paramètres serveur pour conserver une pagination fiable.
     const params = new URLSearchParams({ preset, page: String(page) });
     if (preset === "perso" && de && a) {
       params.set("de", de);
@@ -265,6 +267,7 @@ export function DetailCommande() {
 
   async function actionAdmin(adresse: string) {
     if (!commande) return;
+    // Les actions financières passent par leurs routes dédiées puis remplacent le détail affiché.
     setEnCours(true);
     setMessage("");
     try {
@@ -284,6 +287,7 @@ export function DetailCommande() {
 
   async function changer(statut: StatutCommande) {
     if (!commande) return;
+    // L’annulation exige une confirmation avant de modifier le cycle de préparation.
     if (statut === "annulee" && !annulation) {
       setAnnulation(true);
       return;

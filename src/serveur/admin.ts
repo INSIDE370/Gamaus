@@ -1,3 +1,4 @@
+// API centrale du back-office : sessions, commandes, équipe et réglages.
 import { lireOrdre, lireRetouche, lireStock, publierCarte, publierCategories } from "../donnees/cartePublique";
 import { classer, decider } from "../donnees/avisPublique";
 import { lireFiche, lireFiches, publierLieux } from "../donnees/lieuxPublique";
@@ -352,6 +353,7 @@ function depotFideliteAdmin(service?: ServiceAdmin): DepotFidelite | null {
 }
 
 export async function repondreAdmin(requete: Request, commandes: DepotCommandes, utilisateurs: DepotUtilisateurs, acces: AccesAdmin, service?: ServiceAdmin) {
+  // Chaque réponse est limitée au rôle et aux restaurants autorisés pour la session.
   const url = new URL(requete.url);
   const morceaux = url.pathname.split("/").filter(Boolean);
   const indexAdmin = morceaux.lastIndexOf("admin");

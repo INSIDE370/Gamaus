@@ -1,3 +1,4 @@
+// Fonction Netlify exposant la carte et les restaurants publics.
 import { publierCarte, publierCategories } from "../../src/donnees/cartePublique";
 import { publierLieux } from "../../src/donnees/lieuxPublique";
 import { carteNetlify, lieuxNetlify } from "./depotService";
