@@ -38,7 +38,11 @@ export function MenuPage() {
                 La <em>carte</em>
               </h1>
               <p className="mt-4 text-base leading-relaxed text-ink/80 sm:text-lg">
-                Poulet braisé, yassa, thiéb, mafé, le tiramisu et les boissons. Compose ton panier, puis choisis livraison ou click & collect.
+              Découvrez une cuisine généreuse aux saveurs de l'Afrique.<br />
+              
+              <br />Du poulet braisé au charbon au mafé, en passant par le yassa et le thiéboudienne, trouvez votre prochain plat préféré.<br />
+
+               <br /> Sur place, à emporter ou en livraison : faites-vous plaisir !<br />
               </p>
             </div>
             <div className="overflow-hidden border-4 border-ink bg-ink shadow-[8px_8px_0_#140d08]">

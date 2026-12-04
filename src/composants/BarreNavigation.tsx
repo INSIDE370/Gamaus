@@ -6,7 +6,6 @@ import { ClocheSuivi } from "./ClocheSuivi";
 import { Logo } from "./Logo";
 
 const links = [
-  { to: "/", label: "Accueil" },
   { to: "/notre-histoire", label: "Notre histoire" },
   { to: "/carte", label: "La carte" },
   { to: "/restaurants", label: "Nos restaurants" },

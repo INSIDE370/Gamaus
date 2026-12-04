@@ -1,6 +1,6 @@
 import { getProduct, products } from "../donnees/plats";
 import { jourSemaineFrance, midiFrance } from "./horaires";
-import { getSpot, type Spot } from "../donnees/lieux";
+import { accepteSurPlace, getSpot, type Spot } from "../donnees/lieux";
 import { orderTotals } from "../donnees/fidelite";
 import type { Product, SelectedOption } from "../modeles";
 
@@ -22,6 +22,7 @@ export type LigneDemandee = {
   productId: string;
   quantity: number;
   options: SelectedOption[];
+  note?: string;
 };
 
 export type DemandeCommande = {
@@ -43,6 +44,7 @@ export type LigneEnregistree = {
   quantity: number;
   prixUnitaire: number;
   options: { groupId: string; choiceId: string; nom: string }[];
+  note?: string;
   offert?: boolean;
 };
 
@@ -152,6 +154,9 @@ export function preparerCommande(demande: DemandeCommande, catalogue?: Product[]
   if (fulfillment !== "livraison" && fulfillment !== "emporter" && fulfillment !== "surplace") {
     return { ok: false, statut: 400, message: "Choisis la livraison, le click & collect ou le sur place." };
   }
+  if (fulfillment === "surplace" && !accepteSurPlace(spot.id)) {
+    return { ok: false, statut: 400, message: `Le sur place est disponible seulement à Aulnay-sous-Bois.` };
+  }
   const adresse = adresseLivraison(fulfillment, demande.adresse);
   if (!adresse.ok) return { ok: false, statut: 400, message: adresse.message };
   const nom = typeof demande.nom === "string" ? demande.nom.trim() : "";
@@ -175,12 +180,16 @@ export function preparerCommande(demande: DemandeCommande, catalogue?: Product[]
     }
     const options = Array.isArray(line.options) ? line.options : [];
     for (const group of product.options) {
-      if (!group.required) continue;
-      const choisi = options.find((option) => option.groupId === group.id);
-      if (!choisi || !group.choices.some((choice) => choice.id === choisi.choiceId)) {
+      const nombre = options.filter((option) => option.groupId === group.id).length;
+      if (group.required && nombre === 0) {
         return { ok: false, statut: 400, message: `Il manque un choix pour ${product.name}.` };
       }
+      if (group.max !== undefined && nombre > group.max) {
+        return { ok: false, statut: 400, message: `Trop de choix dans ${group.name} pour ${product.name}.` };
+      }
     }
+    // Les instructions sont du texte libre : on nettoie et on limite la longueur.
+    const note = typeof line.note === "string" ? line.note.trim().replace(/\s+/g, " ").slice(0, 200) : "";
     const details = options.flatMap((option) => {
       const group = product.options.find((item) => item.id === option.groupId);
       const choice = group?.choices.find((item) => item.id === option.choiceId);
@@ -193,6 +202,7 @@ export function preparerCommande(demande: DemandeCommande, catalogue?: Product[]
       quantity,
       prixUnitaire: prixUnitaire(product.id, options, fulfillment, catalogue),
       options: details,
+      ...(note ? { note } : {}),
     });
   }
 

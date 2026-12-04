@@ -2,7 +2,7 @@
 // Les préférences sont conservées dans le navigateur entre deux visites.
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { getProduct } from "../donnees/plats";
-import { spots } from "../donnees/lieux";
+import { accepteSurPlace, spots } from "../donnees/lieux";
 import type { CartLine, SelectedOption } from "../modeles";
 import { prixUnitaire as unitPrice } from "../outils/calculCommande";
 import { calculerFraisPaiement, fraisPaiementParDefaut, type ReglagesFraisPaiement } from "../outils/fraisPaiement";
@@ -37,7 +37,7 @@ type CartContextValue = {
   devis: DevisLivraison | null;
   recompenseId: string | null;
   setRecompenseId: (id: string | null) => void;
-  addItem: (productId: string, quantity: number, options: SelectedOption[]) => void;
+  addItem: (productId: string, quantity: number, options: SelectedOption[], note?: string) => void;
   setQuantity: (lineId: string, quantity: number) => void;
   removeItem: (lineId: string) => void;
   clear: () => void;
@@ -49,10 +49,11 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function lineKey(productId: string, options: SelectedOption[]) {
+function lineKey(productId: string, options: SelectedOption[], note = "") {
   // L'ordre des options ne doit pas créer deux lignes pour le même plat.
+  // Deux instructions différentes donnent deux lignes distinctes.
   const normalized = [...options].sort((left, right) => left.groupId.localeCompare(right.groupId));
-  return `${productId}::${normalized.map((option) => `${option.groupId}:${option.choiceId}`).join("|")}`;
+  return `${productId}::${normalized.map((option) => `${option.groupId}:${option.choiceId}`).join("|")}::${note}`;
 }
 
 function readStoredLines(): CartLine[] {
@@ -85,8 +86,10 @@ function readAdresse() {
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>(readStoredLines);
-  const [fulfillment, setFulfillment] = useState<Fulfillment>(readService);
   const [restaurantId, setRestaurantId] = useState(readRestaurant);
+  // Le mode choisi est gardé, mais le sur place ne s'applique qu'aux restaurants qui l'acceptent.
+  const [modeChoisi, setFulfillment] = useState<Fulfillment>(readService);
+  const fulfillment: Fulfillment = modeChoisi === "surplace" && !accepteSurPlace(restaurantId) ? "livraison" : modeChoisi;
   const [adresse, setAdresse] = useState(readAdresse);
   const [devis, setDevis] = useState<DevisLivraison | null>(null);
   const [recompenseId, setRecompenseIdState] = useState<string | null>(() => localStorage.getItem(RECOMPENSE_KEY));
@@ -126,8 +129,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [lines]);
 
   useEffect(() => {
-    localStorage.setItem(SERVICE_KEY, fulfillment);
-  }, [fulfillment]);
+    localStorage.setItem(SERVICE_KEY, modeChoisi);
+  }, [modeChoisi]);
 
   useEffect(() => {
     if (restaurantId) localStorage.setItem(RESTAURANT_KEY, restaurantId);
@@ -186,8 +189,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remiseCollect,
       paiementEnLigne,
       fraisPaiementCarte: (montant) => calculerFraisPaiement(montant, paiementEnLigne),
-      addItem: (productId, quantity, options) => {
-        const key = lineKey(productId, options);
+      addItem: (productId, quantity, options, note) => {
+        const texte = note?.trim().replace(/\s+/g, " ").slice(0, 200) ?? "";
+        const key = lineKey(productId, options, texte);
         setLines((current) => {
           const existing = current.find((line) => line.lineId === key);
           if (existing) {
@@ -195,7 +199,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
               line.lineId === key ? { ...line, quantity: line.quantity + quantity } : line,
             );
           }
-          return [...current, { lineId: key, productId, quantity, options }];
+          return [...current, { lineId: key, productId, quantity, options, ...(texte ? { note: texte } : {}) }];
         });
         setNotice("Ajouté au panier");
       },

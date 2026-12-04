@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ChampHoneypot, estSpamHoneypot } from "../composants/ChampHoneypot";
 import { FaqList } from "../composants/ListeFaq";
-import { ReviewCard } from "../composants/CarteAvis";
+import { GrilleAvis, selectionAvis } from "../composants/AvisInvites";
 import { useAvisPublies } from "../hooks/useAvis";
 import { usePageMeta } from "../outils/referencement";
 
@@ -26,7 +26,7 @@ const champ =
   "mt-2 w-full border-2 border-ink bg-white px-4 py-3 text-base text-ink outline-none placeholder:text-ink/40 focus:border-fire focus:ring-2 focus:ring-sun/50";
 
 export function ReviewsPage() {
-  const published = useAvisPublies();
+  const published = selectionAvis(useAvisPublies());
   const [author, setAuthor] = useState("");
   const [text, setText] = useState("");
   const [rating, setRating] = useState(5);
@@ -81,39 +81,35 @@ export function ReviewsPage() {
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-12 md:px-8 md:py-16">
-      <section className="overflow-hidden border-4 border-ink bg-paper shadow-[8px_8px_0_#140d08]">
+      <section>
         <img
           src="/images/avis-bande.jpg"
           alt="Trois amis à table : poulet braisé, riz, alloco et jus"
-          className="mx-auto block h-56 w-full max-w-4xl border-b-4 border-ink object-cover object-[center_32%] md:h-64"
+          className="mx-auto block h-56 w-full max-w-4xl border-4 border-ink object-cover object-[center_32%] shadow-[8px_8px_0_#140d08] md:h-64"
         />
-        <div className="px-5 py-6 md:px-7 md:py-8">
+        <div className="pt-10 md:pt-12">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow justify-center text-fire">Avis clients</p>
             <h1 className="mt-3 font-display text-4xl leading-none font-normal tracking-wide uppercase md:text-5xl">
               Goûter, c'est <em className="text-fire not-italic">revenir.</em>
             </h1>
             <p className="mt-4 text-base leading-relaxed font-semibold text-ink/80">
-              Citations Google et Uber Eats, et avis lus avant publication.
+              Avis Google et Uber Eats.
             </p>
           </div>
           {published.length === 0 ? (
             <p className="mt-8 text-center text-sm font-semibold text-ink/70">Aucun avis publié pour l’instant.</p>
           ) : null}
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {published.map((review) => (
-              <li key={review.id}>
-                <ReviewCard review={review} compact />
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6">
+            <GrilleAvis reviews={published} />
+          </div>
         </div>
       </section>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
         <section id="laisser-avis" className="scroll-mt-24">
           <form
-            className="relative border-4 border-ink bg-white p-6 shadow-[8px_8px_0_#140d08] md:p-8"
+            className="relative border-4 border-ink p-6 shadow-[8px_8px_0_#140d08] md:p-8"
             onSubmit={onSubmit}
           >
             <ChampHoneypot value={honeypot} onChange={setHoneypot} />
@@ -177,7 +173,7 @@ export function ReviewsPage() {
           </form>
         </section>
 
-        <section className="border-4 border-ink bg-white p-6 shadow-[8px_8px_0_#140d08] md:p-8">
+        <section className="border-4 border-ink p-6 shadow-[8px_8px_0_#140d08] md:p-8">
           <p className="text-xs font-extrabold tracking-[0.18em] text-fire uppercase">FAQ</p>
           <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
             Questions fréquentes

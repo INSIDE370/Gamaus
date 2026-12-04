@@ -3,12 +3,15 @@
 import type { Category } from "../modeles";
 
 export const categories: Category[] = [
-  { id: "entrees", name: "Entrées" },
-  { id: "plats", name: "Plats" },
-  { id: "poulet", name: "Poulet" },
-  { id: "specialites", name: "Spécialités africaines" },
+  { id: "specialites", name: "Nos Menu" },
+  { id: "poulet", name: "Nos Viandes Braisées" },
   { id: "accompagnements", name: "Accompagnements" },
-  { id: "menus", name: "Menus" },
+  { id: "menus", name: "Gamauss Familly Box" },
+  { id: "menus kids", name: "Menu Kids" },
+  
   { id: "desserts", name: "Desserts" },
   { id: "boissons", name: "Boissons" },
 ];
+
+  
+  

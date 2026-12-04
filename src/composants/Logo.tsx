@@ -19,7 +19,7 @@ export function Logo({ compact = false, tone = "dark" }: LogoProps) {
       {compact ? (
         <span className="sr-only">GAMAUS</span>
       ) : (
-        <span className="font-display text-[34px] leading-none tracking-[0.02em]">
+        <span className="font-display text-[34px] leading-none tracking-[0.12em]">
           GAMAUS<span className="text-fire">.</span>
         </span>
       )}

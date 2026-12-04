@@ -76,10 +76,28 @@ body::before {
   font-family: var(--font-hand);
 }
 
+/* Anton est condensé : on ouvre le tracking pour que les lettres ne se collent pas. */
+.font-display {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em;
+}
+
+.font-display.titre-hero {
+  letter-spacing: -0.02em !important;
+  word-spacing: normal;
+}
+
+/* Les titres sont espacés. Un prix doit rester groupé, symbole euro compris. */
+.font-display.prix-serre {
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+}
+
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
   line-height: 0.9;
   text-transform: uppercase;
   font-size: min(7.5vw, 5.6rem);
@@ -89,7 +107,8 @@ body::before {
 .display-md {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
   line-height: 0.95;
   text-transform: uppercase;
   font-size: min(6vw, 4.15rem);
@@ -104,7 +123,7 @@ body::before {
   gap: 10px;
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
   font-size: 18px;
   padding: 14px 22px;
   border: 3px solid var(--color-ink);
@@ -225,6 +244,8 @@ body::before {
 .marquee span {
   font-family: var(--font-display);
   font-size: clamp(40px, 6vw, 76px);
+  letter-spacing: 0.08em;
+  word-spacing: 0.14em;
   text-transform: uppercase;
   padding-right: 36px;
   display: inline-flex;
@@ -279,6 +300,8 @@ h2.big,
   text-transform: uppercase;
   font-size: clamp(48px, 7.5vw, 112px);
   line-height: 0.9;
+  letter-spacing: 0.12em;
+  word-spacing: 0.22em;
   margin-top: 14px;
 }
 
@@ -291,7 +314,7 @@ h2.big em,
 .chip {
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
   font-size: 16px;
   padding: 9px 18px;
   border: 2px solid currentColor;
@@ -786,6 +809,32 @@ details[open] > p {
     animation: none;
     stroke-dashoffset: 0;
     opacity: 1;
+  }
+}
+
+/* Accroche manuscrite qui alterne orange, vert et jaune GAMAUS. */
+.accroche-couleurs {
+  animation: accroche-couleurs 9s ease-in-out infinite;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes accroche-couleurs {
+  0%,
+  100% {
+    color: var(--color-fire);
+  }
+  33% {
+    color: var(--color-leaf);
+  }
+  66% {
+    color: var(--color-sun);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accroche-couleurs {
+    animation: none;
+    color: var(--color-sun);
   }
 }
 

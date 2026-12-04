@@ -27,7 +27,7 @@ export function ReservePage() {
   return (
     <article className="mx-auto max-w-xl px-4 py-12 md:px-8 md:py-16">
       <p className="text-xs font-bold tracking-[0.18em] text-terre uppercase">Drancy</p>
-      <h1 className="mt-3 font-display text-5xl font-bold tracking-tight">Réservez votre place</h1>
+      <h1 className="mt-3 font-display text-5xl font-bold tracking-[0.08em]">Réservez votre place</h1>
       <p className="mt-4 text-base leading-relaxed text-charbon/75">
         Date, heure, nombre de personnes. Le site ne confirme pas la table : tu appelles le restaurant, il te dit si c'est bon.
       </p>

@@ -23,6 +23,8 @@ export type OptionGroup = {
   id: string;
   name: string;
   required: boolean;
+  // Sans max (ou max = 1) : un seul choix, sous forme de boutons radio. Sinon : cases à cocher limitées à max.
+  max?: number;
   choices: OptionChoice[];
 };
 
@@ -58,6 +60,8 @@ export type CartLine = {
   productId: string;
   quantity: number;
   options: SelectedOption[];
+  // Instructions libres du client (ex : sans oignons).
+  note?: string;
 };
 
 export type Review = {
@@ -67,4 +71,6 @@ export type Review = {
   source: string;
   date: string;
   rating?: number;
+  // Restaurant concerné, pour ouvrir la bonne fiche d'avis.
+  lieu?: string;
 };

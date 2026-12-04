@@ -118,7 +118,7 @@ export function OrderPage() {
           date,
           heure,
           adresse,
-          lines: lines.map((line) => ({ productId: line.productId, quantity: line.quantity, options: line.options })),
+          lines: lines.map((line) => ({ productId: line.productId, quantity: line.quantity, options: line.options, note: line.note })),
           ...(recompenseId ? { recompenseId } : {}),
         }),
       });
@@ -160,7 +160,7 @@ export function OrderPage() {
           date,
           heure,
           adresse,
-          lines: lines.map((line) => ({ productId: line.productId, quantity: line.quantity, options: line.options })),
+          lines: lines.map((line) => ({ productId: line.productId, quantity: line.quantity, options: line.options, note: line.note })),
           ...(recompenseId ? { recompenseId } : {}),
         }),
       });

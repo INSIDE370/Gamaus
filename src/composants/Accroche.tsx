@@ -32,12 +32,12 @@ export function Hero() {
         aria-hidden="true"
         className="sun-rays pointer-events-none absolute -top-[200px] -right-[240px] h-[700px] w-[700px] rounded-full"
       />
-      <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
+      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="min-w-0">
           <span className="inline-flex -rotate-[1.5deg] items-center gap-2.5 bg-ink px-3.5 py-2 text-[13px] font-extrabold tracking-[0.18em] text-sun uppercase">
             ✺ Du Maroc au Sénégal
           </span>
-          <h1 className="font-display mt-5 text-[clamp(3.5rem,11.5vw,11rem)] leading-[0.86] font-normal tracking-[-0.01em] uppercase">
+          <h1 className="titre-hero font-display mt-5 text-[clamp(64px,11.5vw,178px)] leading-[0.86] font-normal uppercase">
             <span className="block">Les saveurs</span>
             <span className="block text-fire">de l'Afrique,</span>
             <span className="block">
@@ -91,11 +91,10 @@ export function Hero() {
               type="button"
               onClick={commanderPoulet}
               className="sticker-wob absolute -left-5 bottom-10 z-3 grid h-[116px] w-[116px] place-content-center rounded-full border-4 border-ink bg-fire text-center text-paper shadow-[5px_5px_0_var(--color-ink)] md:-left-10 md:bottom-10 md:h-[150px] md:w-[150px]"
-              aria-label={`Ajouter ${poulet.name} au panier, ${formatPrice(prixPlace)} sur place`}
+              aria-label={`Ajouter ${poulet.name} au panier, ${formatPrice(prixPlace)}`}
             >
               <span className="font-sans text-[11px] font-extrabold tracking-[0.12em] uppercase">Poulet entier</span>
-              <strong className="font-display block text-[30px] font-normal md:text-[40px]">{formatPrice(prixPlace)}</strong>
-              <span className="font-sans text-[11px] font-extrabold tracking-[0.12em] uppercase">sur place</span>
+              <strong className="prix-serre font-display block text-[26px] leading-none font-normal whitespace-nowrap md:text-[32px]">{formatPrice(prixPlace)}</strong>
             </button>
           ) : null}
         </div>

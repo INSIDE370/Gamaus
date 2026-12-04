@@ -45,17 +45,11 @@ export function JsonLd() {
               "@type": "MenuItem",
               name: product.name,
               description: product.description,
-              offers:
-                product.pricePickup != null && product.pricePickup !== product.price
-                  ? [
-                      { "@type": "Offer", price: product.price, priceCurrency: "EUR", name: "Livraison" },
-                      { "@type": "Offer", price: product.pricePickup, priceCurrency: "EUR", name: "À emporter" },
-                    ]
-                  : {
-                      "@type": "Offer",
-                      price: product.price,
-                      priceCurrency: "EUR",
-                    },
+              offers: {
+                "@type": "Offer",
+                price: product.pricePickup ?? product.price,
+                priceCurrency: "EUR",
+              },
             })),
         }))
         .filter((section) => section.hasMenuItem.length > 0),

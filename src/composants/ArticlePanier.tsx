@@ -35,16 +35,8 @@ export function CartItem({ line }: { line: CartLine }) {
         {optionText(line).length > 0 ? (
           <p className="mt-1 text-sm text-ink/70">{optionText(line).join(" · ")}</p>
         ) : null}
-        <p className="mt-2 text-sm font-semibold">
-          {formatPrice(unitPrice(line.productId, line.options, fulfillment))}
-          <span className="ml-2 text-[10px] font-bold tracking-[0.14em] text-leaf uppercase">
-            {fulfillment === "surplace" && product.priceOnsite != null
-              ? "Sur place"
-              : fulfillment === "emporter" && product.pricePickup != null
-                ? "À emporter"
-                : "Livraison"}
-          </span>
-        </p>
+        {line.note ? <p className="mt-1 text-sm text-ink/70">Note : {line.note}</p> : null}
+        <p className="mt-2 text-sm font-semibold">{formatPrice(unitPrice(line.productId, line.options, fulfillment))}</p>
       </div>
       <div className="flex flex-col items-end justify-between">
         <button type="button" className="text-sm underline" onClick={() => removeItem(line.lineId)}>

@@ -54,7 +54,7 @@ export function NewsletterPopup() {
           className="h-64 w-full rounded-2xl object-cover object-top"
         />
         <p className="mt-4 text-xs font-bold tracking-[0.18em] text-terre uppercase">Newsletter</p>
-        <h2 id={titleId} className="mt-2 font-display text-3xl leading-none font-bold tracking-tight">
+        <h2 id={titleId} className="mt-2 font-display text-3xl leading-none font-bold tracking-[0.08em]">
           Les offres, avant tout le monde.
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-charbon/75">

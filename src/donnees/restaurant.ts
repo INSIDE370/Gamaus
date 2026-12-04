@@ -35,7 +35,7 @@ export const restaurant = {
     },
   },
   ratings: [
-    { source: "Google", score: "4,5/5", href: "https://www.google.com/maps/search/?api=1&query=GAMAUS%2019%20Avenue%20Anatole%20France%2093600%20Aulnay-sous-Bois" },
+    { source: "Google", score: "4,5/5", href: "https://www.google.com/maps/place/Gamaus+Aulnay+sous+bois/@48.9337354,2.4935447,17z/data=!4m8!3m7!1s0x47e6154a07ed2a9b:0xf00b6eec10932326!8m2!3d48.9337354!4d2.4935447!9m1!1b1!16s%2Fg%2F11ltqrwds9" },
     {
       source: "Uber Eats",
       score: "4,4/5",
@@ -43,7 +43,7 @@ export const restaurant = {
       href: "https://www.ubereats.com/fr/store/gamaus-aulnay-sous-bois/VXQtOUpvQ2C5fKdr4nc6Jw",
     },
   ],
-  practical: ["Halal", "Sur place", "À emporter", "Livraison", "Titres-restaurant"],
+  practical: ["Halal", "Sur place", "À emporter", "Livraison"],
   socials: [
     { name: "Instagram", href: "https://www.instagram.com/gamausfrance" },
     { name: "TikTok", href: "https://www.tiktok.com/@gamausfrance" },

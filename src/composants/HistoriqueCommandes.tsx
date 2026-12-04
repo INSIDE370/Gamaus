@@ -34,7 +34,7 @@ export function OrderHistory() {
   }, []);
 
   return (
-    <section className="rounded-[1.6rem] bg-white p-4 shadow-carte sm:p-6">
+    <section className="max-h-[28rem] overflow-y-auto rounded-3xl bg-sun p-5 text-ink shadow-carte sm:max-h-[34rem] sm:p-6">
       <h2 className="font-display text-2xl font-bold">Tes commandes</h2>
       {commandes.length === 0 ? (
         <p className="mt-2 text-sm leading-relaxed text-charbon/70">Chaque commande envoyée depuis ce navigateur apparaît ici, avec son suivi et sa facture PDF.</p>

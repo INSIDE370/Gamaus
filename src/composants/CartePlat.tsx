@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { categories } from "../donnees/categories";
 import { dishImage } from "../donnees/visuels";
-import { useCart, unitPrice } from "../hooks/usePanier";
+import { useCart } from "../hooks/usePanier";
 import { useProductSheet } from "../hooks/useFichePlat";
 import type { Product } from "../modeles";
 import { formatPrice } from "../outils/prix";
@@ -24,18 +24,12 @@ function pastille(product: Product) {
   return null;
 }
 
-function libelleMode(fulfillment: "livraison" | "emporter" | "surplace") {
-  if (fulfillment === "emporter") return "À emporter";
-  if (fulfillment === "surplace") return "Sur place";
-  return "Livraison";
-}
-
 export function ProductCard({ product, compact = false }: { product: Product; compact?: boolean }) {
   const navigate = useNavigate();
   const { openProduct } = useProductSheet();
-  const { addItem, fulfillment } = useCart();
+  const { addItem } = useCart();
   const [ajoute, setAjoute] = useState(false);
-  const prix = unitPrice(product.id, [], fulfillment);
+  const prix = product.pricePickup ?? product.price;
   const texte = texteUtile(product);
   const badge = pastille(product);
   const aOptions = product.options.length > 0;
@@ -75,7 +69,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
         </button>
         <button type="button" className="min-w-0 flex-1 cursor-pointer text-left" onClick={choisir}>
           <h3 className="font-display text-lg leading-tight font-normal uppercase">{product.name}</h3>
-          <p className="mt-1 font-display text-base font-normal text-fire tabular-nums">{formatPrice(prix)}</p>
+          <p className="prix-serre mt-1 font-display text-base font-normal whitespace-nowrap text-fire tabular-nums">{formatPrice(prix)}</p>
         </button>
         <button
           type="button"
@@ -110,8 +104,8 @@ export function ProductCard({ product, compact = false }: { product: Product; co
               {badge}
             </span>
           ) : null}
-          <span className="absolute top-2 right-2 inline-flex h-16 w-16 rotate-[8deg] items-center justify-center rounded-full border-2 border-ink bg-fire px-1 text-center font-display text-base leading-none text-paper tabular-nums shadow-[3px_3px_0_#140d08] transition duration-300 group-hover:rotate-[-4deg] sm:h-[4.5rem] sm:w-[4.5rem] sm:text-lg">
-            {formatPrice(prix)}
+          <span className="absolute top-2 right-2 inline-flex h-[5.25rem] w-[5.25rem] rotate-[8deg] items-center justify-center rounded-full border-2 border-ink bg-fire px-1.5 text-center text-paper shadow-[3px_3px_0_#140d08] transition duration-300 group-hover:rotate-[-4deg]">
+            <span className="prix-serre font-display text-lg leading-none whitespace-nowrap tabular-nums">{formatPrice(prix)}</span>
           </span>
         </div>
       </button>
@@ -129,8 +123,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t-2 border-paper/20 pt-3">
           <div className="min-w-0">
-            <p className="font-display text-sm tracking-[0.08em] text-sun uppercase">{libelleMode(fulfillment)}</p>
-            {aOptions ? <p className="mt-0.5 text-[10px] font-extrabold tracking-[0.1em] text-fire uppercase">Options au choix</p> : null}
+            {aOptions ? <p className="text-[10px] font-extrabold tracking-[0.1em] text-fire uppercase">Options au choix</p> : null}
           </div>
 
           <button

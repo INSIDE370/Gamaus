@@ -95,7 +95,7 @@ export function Afrique() {
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-4 md:px-8">
         <div>
           <p className="text-xs font-semibold tracking-[0.18em] text-terre uppercase">L'Afrique</p>
-          <h2 id="afrique-titre" className="mt-3 max-w-3xl font-display text-5xl leading-[0.92] font-bold tracking-tight md:text-6xl">
+          <h2 id="afrique-titre" className="mt-3 max-w-3xl font-display text-5xl leading-[0.92] font-bold tracking-[0.08em] md:text-6xl">
             À table,
             <span className="block text-terracotta">ensemble.</span>
           </h2>

@@ -9,7 +9,7 @@ export function MobileOrderBar() {
   const { pathname } = useLocation();
   const { productId } = useProductSheet();
   const { count, subtotal } = useCart();
-  if (count === 0 || pathname === "/commander" || pathname === "/cuisine" || productId) return null;
+  if (count === 0 || pathname === "/commander" || productId) return null;
 
   return (
     <div className="no-print fixed inset-x-3 bottom-3 z-40 pb-[env(safe-area-inset-bottom)] md:hidden">

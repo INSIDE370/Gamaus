@@ -21,7 +21,7 @@ export function MenuSheet({ products }: { products: Product[] }) {
             className="menu-rise flex items-end justify-between gap-3 border-b border-charbon/10 pb-2.5 sm:gap-4 sm:pb-3"
             style={{ animationDelay: `${sectionIndex * 80}ms` }}
           >
-            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">{section.name}</h2>
+            <h2 className="font-display text-2xl font-bold tracking-[0.08em] sm:text-3xl md:text-4xl">{section.name}</h2>
             <p className="shrink-0 pb-1 text-[10px] font-bold tracking-[0.14em] text-terre uppercase sm:text-xs sm:tracking-[0.16em]">
               {section.items.length} plat{section.items.length > 1 ? "s" : ""}
             </p>

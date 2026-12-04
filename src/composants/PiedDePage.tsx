@@ -20,10 +20,10 @@ export function Footer({ padForBar: _padForBar = false }: { padForBar?: boolean 
         <div className="mx-auto w-full max-w-[1312px] px-4">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
             <div>
-              <p className="font-display text-[42px] leading-[0.95] uppercase">
+              <p className="font-display text-[42px] leading-[0.95] tracking-[0.08em] uppercase">
                 Les saveurs
                 <br />
-                de <em className="text-fire not-italic">l'Afrique.</em>
+                de <em className="text-fire not-italic">l&apos;Afrique.</em>
               </p>
             </div>
 
@@ -49,11 +49,6 @@ export function Footer({ padForBar: _padForBar = false }: { padForBar?: boolean 
             <nav aria-label="Pied de page">
               <h2 className={titre}>Navigation</h2>
               <ul className="grid gap-2 text-[15px]">
-                <li>
-                  <Link to="/" className={lien}>
-                    Accueil
-                  </Link>
-                </li>
                 <li>
                   <Link to="/restaurants" className={lien}>
                     Nos restaurants
@@ -96,10 +91,6 @@ export function Footer({ padForBar: _padForBar = false }: { padForBar?: boolean 
                 </ul>
               ) : null}
             </div>
-          </div>
-
-          <div className="footer-mega" aria-hidden="true">
-            GAMAUS
           </div>
 
           <div className="mt-[18px] flex flex-wrap justify-between gap-3 border-t border-paper/20 pt-[18px] text-[13px] text-paper/60">

@@ -11,8 +11,6 @@ import { ContactPage } from "./pages/Contact";
 import { HomePage } from "./pages/Accueil";
 import { LoyaltyPage } from "./pages/Fidelite";
 import { OrderPage } from "./pages/Commande";
-import { AdminPage } from "./pages/Admin";
-import { KitchenPage } from "./pages/Cuisine";
 import { InvoicePage } from "./pages/Facture";
 import { PaymentCancelPage, PaymentSuccessPage } from "./pages/Paiement";
 import { CookiesPage, MentionsPage, PrivacyPage } from "./pages/Mentions";
@@ -57,7 +55,6 @@ export default function App() {
       <ProductSheetProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/admin/*" element={<AdminPage />} />
             <Route element={<Layout />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/carte" element={<MenuPage />} />
@@ -68,7 +65,6 @@ export default function App() {
               <Route path="/paiement/annulation" element={<PaymentCancelPage />} />
               <Route path="/facture/:cle" element={<InvoicePage />} />
               <Route path="/suivi/:cle" element={<InvoicePage />} />
-              <Route path="/cuisine" element={<KitchenPage />} />
               <Route path="/fidelite" element={<LoyaltyPage />} />
               <Route path="/notre-histoire" element={<StoryPage />} />
               <Route path="/restaurants" element={<RestaurantsPage />} />

@@ -14,7 +14,7 @@ export function Location({ tone = "dark" }: { tone?: "dark" | "light" }) {
     <div className={`grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end ${text}`}>
       <div>
         <p className={`text-xs font-bold tracking-[0.2em] uppercase ${light ? "text-terre" : "text-safran"}`}>Aulnay-sous-Bois</p>
-        <h2 className="mt-3 font-display text-5xl font-extrabold tracking-tight">GAMAUS</h2>
+        <h2 className="mt-3 font-display text-5xl font-extrabold tracking-[0.08em]">GAMAUS</h2>
         <a href={restaurant.mapsDirections} className={`mt-4 block text-lg leading-relaxed underline underline-offset-4 ${light ? "decoration-terre" : "decoration-safran"}`}>
           {address.street}
           <br />

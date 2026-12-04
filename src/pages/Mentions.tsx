@@ -50,7 +50,7 @@ export function PrivacyPage() {
       <div className="grid items-stretch overflow-hidden rounded-[1.6rem] bg-white shadow-carte lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="flex flex-col justify-center px-6 py-7 md:px-8 md:py-8">
           <p className="text-xs font-bold tracking-[0.18em] text-terre uppercase">Confidentialité</p>
-          <h1 className="mt-2 font-display text-4xl leading-none font-bold tracking-tight md:text-5xl">Politique de confidentialité</h1>
+          <h1 className="mt-2 font-display text-4xl leading-none font-bold tracking-[0.08em] md:text-5xl">Politique de confidentialité</h1>
           <div className="mt-5 space-y-4 text-sm leading-relaxed text-charbon/80">
             <p>
               Sur ton appareil, le navigateur garde surtout le panier, le mode de commande, l’adresse saisie et le numéro utilisé pour la fidélité. Tu peux effacer ces données dans les réglages du navigateur : le panier disparaît, mais les commandes déjà payées et les points restent chez GAMAUS.

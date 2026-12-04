@@ -9,11 +9,11 @@ export type DayHours = {
 };
 
 export const openingHours: DayHours[] = [
-  { day: 1, label: "Lundi", open: "11:15", close: "22:10" },
-  { day: 2, label: "Mardi", open: "11:15", close: "22:10" },
-  { day: 3, label: "Mercredi", open: "11:15", close: "22:10" },
-  { day: 4, label: "Jeudi", open: "11:15", close: "22:10" },
-  { day: 5, label: "Vendredi", open: "11:15", close: "22:10" },
-  { day: 6, label: "Samedi", open: "11:15", close: "22:10" },
+  { day: 1, label: "Lundi", open: "11:00", close: "22:30" },
+  { day: 2, label: "Mardi", open: "11:00", close: "22:30" },
+  { day: 3, label: "Mercredi", open: "11:00", close: "22:30" },
+  { day: 4, label: "Jeudi", open: "11:00", close: "22:30" },
+  { day: 5, label: "Vendredi", open: "11:00", close: "22:30" },
+  { day: 6, label: "Samedi", open: "11:00", close: "22:30" },
   { day: 0, label: "Dimanche", closed: true },
 ];

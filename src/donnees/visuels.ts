@@ -4,9 +4,9 @@ import type { Visual } from "../modeles";
 
 export const visualImages: Record<Visual, string> = {
   grill: "/images/poulet-braise.jpg",
-  yassa: "/images/yassa.jpg",
-  thieb: "/images/thieb.jpg",
-  mafe: "/images/mafe.jpg",
+  yassa: "/images/plats/yassa.jpg",
+  thieb: "/images/plats/thieb.jpg",
+  mafe: "/images/plats/mafe.jpg",
   plantain: "/images/alloco.jpg",
   pastel: "/images/pastel.jpg",
   wings: "/images/pilons.jpg",

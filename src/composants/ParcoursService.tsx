@@ -3,12 +3,13 @@ import { useState } from "react";
 import { spots } from "../donnees/lieux";
 import { useCart } from "../hooks/usePanier";
 
-export function ServiceDetails({ encadre = true }: { encadre?: boolean }) {
+export function ServiceDetails({ encadre = true, maquette = false }: { encadre?: boolean; maquette?: boolean }) {
   const { fulfillment, restaurantId, setRestaurantId, adresse, setAdresse, devis } = useCart();
   const [geo, setGeo] = useState<"idle" | "chargement" | "refuse" | "erreur">("idle");
   const [geoMessage, setGeoMessage] = useState("");
   const spot = spots.find((item) => item.id === restaurantId) ?? spots[0];
   const delivery = fulfillment === "livraison";
+  const campClasses = maquette ? "rounded-xl border border-ink/15 bg-paper-2" : "border-2 border-ink bg-paper";
 
   async function utiliserMaPosition() {
     // Le serveur transforme les coordonnées en adresse exploitable pour le devis.
@@ -61,7 +62,7 @@ export function ServiceDetails({ encadre = true }: { encadre?: boolean }) {
         <select
           value={spot?.id}
           onChange={(event) => setRestaurantId(event.target.value)}
-          className="mt-2 w-full border-2 border-ink bg-paper px-4 py-3"
+          className={`mt-2 w-full px-4 py-3 ${campClasses}`}
         >
           {spots.map((item) => (
             <option key={item.id} value={item.id}>
@@ -81,7 +82,7 @@ export function ServiceDetails({ encadre = true }: { encadre?: boolean }) {
               placeholder="Rue, code postal, ville"
               value={adresse}
               onChange={(event) => setAdresse(event.target.value)}
-              className="mt-2 w-full border-2 border-ink bg-paper px-4 py-3"
+              className={`mt-2 w-full px-4 py-3 ${campClasses}`}
             />
           </label>
           <button
@@ -110,6 +111,18 @@ export function ServiceDetails({ encadre = true }: { encadre?: boolean }) {
   );
 
   if (!encadre) return champs;
+
+  if (maquette) {
+    return (
+      <div className="space-y-3 rounded-3xl bg-white p-5 shadow-carte sm:p-6">
+        <div className="flex items-center gap-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-fire" aria-hidden="true" />
+          <h2 className="font-display text-2xl tracking-wide uppercase">{delivery ? "Adresse de livraison" : "Point de retrait"}</h2>
+        </div>
+        {champs}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3 border-4 border-ink bg-paper p-4 shadow-[8px_8px_0_#140d08] sm:p-5">

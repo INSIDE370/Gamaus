@@ -1,8 +1,7 @@
 // Pages des restaurants : affiche les adresses, horaires et informations propres à chaque établissement.
 import { Link, useParams } from "react-router-dom";
-import { OpeningHours } from "../composants/HorairesOuverture";
 import { Button } from "../composants/Bouton";
-import { getSpot, spots } from "../donnees/lieux";
+import { accepteSurPlace, getSpot, spots } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";
 import { getOpeningStatus, resumeHoraires } from "../outils/horaires";
 import { usePageMeta } from "../outils/referencement";
@@ -84,7 +83,7 @@ export function RestaurantsPage() {
     <section className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-12">
       <div className="menu-rise mx-auto max-w-3xl rounded-[1.4rem] bg-charbon px-6 py-6 text-center text-ivoire shadow-carte md:px-10 md:py-8">
         <p className="text-xs font-bold tracking-[0.18em] text-safran uppercase">Deux adresses</p>
-        <h1 className="mt-2 font-display text-4xl leading-none font-bold tracking-tight md:text-5xl">Nos restaurants</h1>
+        <h1 className="mt-2 font-display text-4xl leading-none font-bold tracking-[0.1em] md:text-5xl">Nos restaurants</h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ivoire/75">
           La même cuisine, deux salles. Tu choisis la table la plus proche.
         </p>
@@ -146,10 +145,13 @@ export function RestaurantPage() {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replaceAll("<", "\\u003c") }} />
-      <section className="mx-auto grid w-full max-w-7xl items-center gap-10 overflow-x-clip px-4 py-12 md:px-8 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-        <div className="min-w-0">
-          <p className="text-xs font-bold tracking-[0.18em] text-terre uppercase">GAMAUS</p>
-          <h1 className="mt-3 font-display text-5xl leading-none font-bold tracking-tight sm:text-6xl">{spot.city}</h1>
+      <section className="relative isolate overflow-hidden text-ivoire">
+        <img src={spot.image} alt={spot.imageAlt} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charbon/80 via-charbon/50 to-charbon/15" aria-hidden="true" />
+        <div className="mx-auto flex min-h-[26rem] w-full max-w-7xl items-center px-4 py-14 md:min-h-[34rem] md:px-8 md:py-20">
+        <div className="min-w-0 max-w-2xl">
+          <p className="text-xs font-bold tracking-[0.18em] text-safran uppercase">GAMAUS</p>
+          <h1 className="mt-3 font-display text-5xl leading-none font-bold tracking-[0.1em] sm:text-6xl">{spot.city}</h1>
           <p className="mt-5 text-lg leading-relaxed">
             <a className="underline underline-offset-4" href={spot.mapsDirections}>
               {spot.street}
@@ -157,72 +159,59 @@ export function RestaurantPage() {
               {spot.postalCode} {spot.city}
             </a>
           </p>
-          <a className="mt-3 inline-block text-lg font-semibold text-terre" href={`tel:${spot.phoneTel}`}>
+          <a className="mt-3 inline-block text-lg font-semibold text-safran" href={`tel:${spot.phoneTel}`}>
             {spot.phoneDisplay}
           </a>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {spot.id === "drancy" ? (
-              <Button href="/restaurants/drancy/reserver" variant="safran">
-                Réservez votre place
-              </Button>
-            ) : (
-              <>
-                <Button href="/carte" variant="safran">
-                  Livraison
-                </Button>
-                <Button href="/carte" variant="ghost">
-                  Click & collect
-                </Button>
-              </>
-            )}
+            <Button href="/carte" variant="safran">
+              Livraison
+            </Button>
+            <Button href="/carte" variant="ghost">
+              Click & collect
+            </Button>
           </div>
           {spot.id === "aulnay-sous-bois" ? (
-            <a className="mt-4 inline-block text-sm font-semibold text-terre" href={spot.deliveryHref} target="_blank" rel="noopener noreferrer">
+            <a className="mt-4 inline-block text-sm font-semibold text-safran" href={spot.deliveryHref} target="_blank" rel="noopener noreferrer">
               Aussi sur Uber Eats
             </a>
           ) : (
-            <a className="mt-4 inline-block text-sm font-semibold text-terre" href={spot.deliveryHref} target="_blank" rel="noopener noreferrer">
+            <a className="mt-4 inline-block text-sm font-semibold text-safran" href={spot.deliveryHref} target="_blank" rel="noopener noreferrer">
               Livraison Uber Eats
             </a>
           )}
         </div>
-        <figure>
-          <figcaption className="mb-3 text-xs font-bold tracking-[0.18em] text-terre uppercase">
-            {spot.id === "drancy" ? "Intérieur chaleureux" : "Extérieur"}
-          </figcaption>
-          <img src={spot.image} alt={spot.imageAlt} className="aspect-[4/3] w-full rounded-[1.6rem] object-cover" />
-        </figure>
+        </div>
       </section>
 
       <section className="border-t border-charbon/10">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <h2 className="font-display text-4xl font-bold">Horaires</h2>
-            <div className="mt-6">
-              <OpeningHours detailed tone="light" hours={spot.hours} />
-            </div>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {restaurant.practical.map((item) => (
-                <li key={item} className="rounded-full bg-sable px-3 py-1.5 text-sm font-semibold">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <a href={spot.reviewsHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm font-bold text-terre">
-              Voir les avis
-            </a>
-          </div>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 md:px-8 md:py-10">
           <div className="overflow-hidden rounded-[1.6rem] border border-charbon/10 bg-white shadow-carte">
             <iframe
               title={`Plan : GAMAUS, ${spot.street}, ${spot.postalCode} ${spot.city}`}
               src={spot.mapsEmbed}
-              className="h-80 w-full border-0 md:h-[26rem]"
+              className="h-52 w-full border-0 md:h-64"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
             <a href={spot.mapsPlace} target="_blank" rel="noopener noreferrer" className="block border-t border-charbon/10 px-5 py-4 text-sm font-bold text-terre">
               Ouvrir le plan
             </a>
+          </div>
+          <div>
+            <h2 className="font-display text-4xl font-bold">Horaires</h2>
+            <p className="mt-3 text-lg font-semibold">{resumeHoraires(spot.hours)}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {restaurant.practical.filter((item) => item !== "Sur place" || accepteSurPlace(spot.id)).map((item) => (
+                <li key={item} className="rounded-full bg-sable px-3 py-1.5 text-sm font-semibold">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4">
+              <Button href={spot.reviewsHref} variant="vert">
+                Voir les autres avis
+              </Button>
+            </div>
           </div>
         </div>
       </section>

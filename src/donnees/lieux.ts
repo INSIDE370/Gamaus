@@ -67,9 +67,9 @@ export const spots: Spot[] = [
       "https://maps.google.com/maps?q=GAMAUS%2019%20Avenue%20Anatole%20France%2093600%20Aulnay-sous-Bois&z=16&output=embed",
     deliveryHref: restaurant.order.delivery.href,
     pickupHref: restaurant.order.pickup.href,
-    reviewsHref: restaurant.mapsPlace,
-    image: "/images/salle/facade.jpg",
-    imageAlt: "Devanture, poulet braisé au charbon de bois",
+    reviewsHref: restaurant.ratings.find((note) => note.source === "Google")?.href ?? restaurant.mapsPlace,
+    image: "/images/salle/facade-aulnay.jpg",
+    imageAlt: "Devanture GAMAUS à Aulnay-sous-Bois, poulet braisé au charbon de bois",
   },
   {
     id: "drancy",
@@ -87,12 +87,17 @@ export const spots: Spot[] = [
       "https://maps.google.com/maps?q=GAMAUS%2040%20Avenue%20Henri%20Barbusse%2093700%20Drancy&z=16&output=embed",
     deliveryHref: "https://www.ubereats.com/fr/store/gamaus-drancy/y8Zyzle_Uk-vqexqawaRDQ",
     reviewsHref:
-      "https://www.google.com/maps/search/?api=1&query=GAMAUS%2040%20Avenue%20Henri%20Barbusse%2093700%20Drancy",
-    image: "/images/salle/salle.jpg",
-    imageAlt: "Salle, tables et néon",
+      "https://www.google.com/maps/place/Gamaus+Drancy/@48.9163987,2.4446029,17z/data=!4m8!3m7!1s0x47e66d987c32651b:0x6605e06d368168ea!8m2!3d48.9163987!4d2.4446029!9m1!1b1!16s%2Fg%2F11mdvgb02k",
+    image: "/images/salle/facade-drancy.jpg",
+    imageAlt: "Devanture GAMAUS à Drancy, poulet braisé au charbon de bois",
   },
 ];
 
 export function getSpot(id: string) {
   return spots.find((spot) => spot.id === id);
+}
+
+// Le service sur place n'existe qu'à Aulnay-sous-Bois. Drancy ne propose que la livraison et le click & collect.
+export function accepteSurPlace(id: string) {
+  return id === "aulnay-sous-bois";
 }

@@ -11,7 +11,7 @@ import { Button } from "./Bouton";
 import { CartItem } from "./ArticlePanier";
 import { OrderHistory } from "./HistoriqueCommandes";
 
-export function CartPanel({ resume = false }: { resume?: boolean }) {
+export function CartPanel({ resume = false, maquette = false }: { resume?: boolean; maquette?: boolean }) {
   const location = useLocation();
   const surCommande = resume || location.pathname.startsWith("/commander");
   const { lines, subtotal, clear, fulfillment, remiseCollect, devis, adresse, recompenseId, setRecompenseId, fraisPaiementCarte, paiementEnLigne } = useCart();
@@ -54,7 +54,7 @@ export function CartPanel({ resume = false }: { resume?: boolean }) {
               <CartItem key={line.lineId} line={line} />
             ))}
           </div>
-          <dl className="mt-4 space-y-2 border-2 border-ink bg-paper-2 px-4 py-4 text-sm">
+          <dl className={`mt-4 space-y-2 bg-paper-2 px-4 py-4 text-sm ${maquette ? "rounded-2xl" : "border-2 border-ink"}`}>
             <div className="flex justify-between">
               <dt>Sous-total</dt>
               <dd className="font-semibold">{formatPrice(subtotal)}</dd>
@@ -171,7 +171,7 @@ export function CartPanel({ resume = false }: { resume?: boolean }) {
           )}
         </div>
       )}
-      {surCommande ? null : <OrderHistory />}
+      {surCommande || maquette ? null : <OrderHistory />}
     </div>
   );
 }

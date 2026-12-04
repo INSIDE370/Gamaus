@@ -159,7 +159,7 @@ export function ChoixCreneau({
 
   return (
     <div className="space-y-3">
-      <p className="font-display text-2xl font-bold tracking-tight">Pour quand ?</p>
+      <p className="font-display text-2xl font-bold tracking-[0.08em]">Pour quand ?</p>
 
       <div className="space-y-2" role="radiogroup" aria-label="Moment de la commande">
         <button

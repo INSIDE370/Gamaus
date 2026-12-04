@@ -5,24 +5,17 @@ import { dishImage } from "../donnees/visuels";
 import type { Product } from "../modeles";
 import { formatPrice } from "../outils/prix";
 
-const offerIds = ["poulet-entier", "yassa", "thieb-poulet", "mafe", "bucket-family"];
+const offerIds = ["couscous", "yassa", "thieb-poulet", "mafe", "bucket-family"];
 
-function Prices({ product, onDark = false }: { product: Product; onDark?: boolean }) {
+function prixCarte(product: Product) {
+  return product.pricePickup ?? product.price;
+}
+
+function Prices({ product }: { product: Product }) {
   return (
-    <div className="mt-auto flex flex-wrap gap-2">
-      {product.pricePickup != null ? (
-        <span className="inline-flex flex-col border-2 border-ink bg-sun px-3 py-1.5 leading-tight text-ink">
-          <small className="text-[10px] font-extrabold tracking-[0.14em] uppercase opacity-70">Sur place</small>
-          <b className="font-display text-2xl font-normal">{formatPrice(product.pricePickup)}</b>
-        </span>
-      ) : null}
-      <span
-        className={`inline-flex flex-col border-2 px-3 py-1.5 leading-tight ${
-          onDark ? "border-paper text-paper" : "border-ink text-ink bg-paper"
-        }`}
-      >
-        <small className="text-[10px] font-extrabold tracking-[0.14em] uppercase opacity-70">Livraison</small>
-        <b className="font-display text-2xl font-normal">{formatPrice(product.price)}</b>
+    <div className="mt-auto">
+      <span className={`inline-flex border-2 border-ink bg-sun px-3 py-1.5 leading-none text-ink`}>
+        <b className="prix-serre font-display text-2xl font-normal whitespace-nowrap">{formatPrice(prixCarte(product))}</b>
       </span>
     </div>
   );
@@ -75,7 +68,7 @@ export function Offers() {
               {lead.name}
             </h3>
             <p className="text-[15px] leading-snug text-paper/90">{lead.description}</p>
-            <Prices product={lead} onDark />
+            <Prices product={lead} />
           </div>
         </Link>
 
@@ -104,20 +97,24 @@ export function Offers() {
             to={`/carte/${bucket.id}`}
             className="group relative flex min-h-[220px] flex-col overflow-hidden border-4 border-ink bg-sun shadow-[8px_8px_0_#140d08] transition hover:-translate-x-[3px] hover:-translate-y-[3px] lg:min-h-0"
           >
+            <div className="relative min-h-36 flex-1 overflow-hidden border-b-4 border-ink">
+              <img
+                src={dishImage(bucket)}
+                alt={bucket.name}
+                className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
             <span className="font-display absolute top-4 -left-1.5 z-2 border-[3px] border-ink bg-leaf px-3.5 py-1.5 text-base tracking-[0.05em] text-paper uppercase">
               À partager
             </span>
-            <div className="flex flex-1 flex-col justify-center gap-3 p-6 pt-14">
-              <h3 className="font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-none font-normal uppercase">
+            <div className="flex flex-col gap-3 p-5">
+              <h3 className="font-display text-[clamp(1.75rem,3vw,2.4rem)] leading-none font-normal uppercase">
                 {bucket.name}
               </h3>
-              <p className="text-[15px] font-semibold">Pour toute la tribu.</p>
-              <div className="mt-auto pt-2">
-                <span className="inline-flex flex-col border-2 border-ink bg-paper px-3 py-1.5 leading-tight">
-                  <small className="text-[10px] font-extrabold tracking-[0.14em] uppercase opacity-70">Livraison</small>
-                  <b className="font-display text-2xl font-normal">{formatPrice(bucket.price)}</b>
-                </span>
-              </div>
+              <p className="text-[15px] font-semibold">{bucket.description}</p>
+              <span className="inline-flex w-fit border-2 border-ink bg-paper px-3 py-1.5 leading-none">
+                <b className="prix-serre font-display text-2xl font-normal whitespace-nowrap">{formatPrice(prixCarte(bucket))}</b>
+              </span>
             </div>
           </Link>
         ) : null}

@@ -50,10 +50,10 @@ const storyBeats = [
 ];
 
 const collage = [
-  { src: "/images/collage/style.jpg", alt: "Portrait en tenue wax", caption: "le style", className: "left-0 top-0 h-[58%] w-[52%] -rotate-5" },
-  { src: "/images/collage/bananes.jpg", alt: "Régime de bananes plantain", caption: "le plantain", className: "right-[2%] top-[4%] h-[52%] w-[44%] rotate-4" },
-  { src: "/images/collage/paniers.jpg", alt: "Paniers tressés", caption: "le marché", className: "bottom-0 left-[10%] h-[44%] w-[40%] rotate-3" },
-  { src: "/images/collage/carte.jpg", alt: "Carte de l'Afrique tenue à plusieurs mains", caption: "le continent", className: "right-0 bottom-[2%] h-[46%] w-[46%] -rotate-3" },
+  { src: "/images/plats/mafe.jpg", alt: "Mafé au bœuf, sauce aux arachides et riz blanc", caption: "Mafé au bœuf", className: "left-0 top-0 h-[58%] w-[52%] -rotate-5" },
+  { src: "/images/plats/thieb.jpg", alt: "Thiéb poulet aux légumes, poulet braisé, carottes et chou", caption: "Thiéb poulet aux légumes", className: "right-[2%] top-[4%] h-[52%] w-[44%] rotate-4" },
+  { src: "/images/plats/yassa.jpg", alt: "Yassa au poulet braisé, oignons, olives et carottes", caption: "Yassa au poulet braisé", className: "bottom-0 left-[10%] h-[44%] w-[40%] rotate-3" },
+  { src: "/images/plats/couscous.jpg", alt: "Couscous, légumes, pois chiches et sauce, avec un jus", caption: "couscous", className: "right-0 bottom-[2%] h-[46%] w-[46%] -rotate-3" },
 ];
 
 type Filter = "all" | "plat" | "side";
@@ -80,7 +80,6 @@ function specialtyDetail(id: string) {
     product,
     image: dishImage(product),
     place: product.pricePickup ?? product.price,
-    delivery: product.pricePickup != null && product.price !== product.pricePickup ? product.price : null,
   };
 }
 
@@ -98,7 +97,7 @@ function Dish({ id, name, kind }: { id: string; name: string; kind: "plat" | "si
   }, [ajoute]);
 
   if (!detail) return null;
-  const { product, image, place, delivery } = detail;
+  const { product, image, place } = detail;
   const aOptions = product.options.length > 0;
 
   function ajouter() {
@@ -125,14 +124,11 @@ function Dish({ id, name, kind }: { id: string; name: string; kind: "plat" | "si
         </span>
       </Link>
       <div
-        className={`absolute top-3.5 right-3.5 grid h-[92px] w-[92px] rotate-[10deg] place-content-center rounded-full border-[3px] border-ink text-center font-display text-[26px] leading-none transition duration-300 group-hover:-rotate-[8deg] group-hover:scale-105 ${
+        className={`absolute top-3 right-3 grid h-[7.5rem] w-[7.5rem] rotate-[8deg] place-content-center rounded-full border-[3px] border-ink px-2 text-center leading-none transition duration-300 group-hover:-rotate-[6deg] group-hover:scale-105 ${
           kind === "side" ? "bg-fire text-paper" : "bg-sun text-ink"
         }`}
       >
-        <span>{formatPrice(place)}</span>
-        <small className="font-sans text-[9px] font-extrabold tracking-[0.12em] uppercase">
-          {delivery != null ? "Sur place" : "Livraison"}
-        </small>
+        <span className="prix-serre font-display text-[1.85rem] whitespace-nowrap">{formatPrice(place)}</span>
       </div>
       <div className="px-5 pt-5 pb-6">
         <h3 className="font-display text-4xl leading-none font-normal uppercase">
@@ -141,7 +137,7 @@ function Dish({ id, name, kind }: { id: string; name: string; kind: "plat" | "si
         <p className="mt-2 line-clamp-3 min-h-[4.5em] text-[15px] leading-normal text-paper/80">{product.description}</p>
         <div className="mt-4 flex items-center justify-between">
           <span className="text-[11px] font-extrabold tracking-[0.16em] text-paper/60 uppercase">
-            {aOptions ? "Options au choix" : delivery != null ? `Livraison ${formatPrice(delivery)}` : "Prêt à commander"}
+            {aOptions ? "Options au choix" : "Prêt à commander"}
           </span>
           <button
             type="button"
@@ -312,10 +308,10 @@ export function HomePage() {
               {collage.map((photo) => (
                 <figure
                   key={photo.src}
-                  className={`absolute border-4 border-ink bg-paper p-2 pb-[34px] shadow-[6px_6px_0_var(--color-ink)] transition duration-300 hover:z-10 hover:rotate-0 hover:scale-105 ${photo.className}`}
+                  className={`absolute border-4 border-ink bg-paper p-2 pb-12 shadow-[6px_6px_0_var(--color-ink)] transition duration-300 hover:z-10 hover:rotate-0 hover:scale-105 ${photo.className}`}
                 >
                   <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover" />
-                  <figcaption className="absolute right-0 bottom-1 left-0 text-center font-hand text-xl">{photo.caption}</figcaption>
+                  <figcaption className="absolute right-1 bottom-1.5 left-1 text-center font-hand text-lg leading-tight">{photo.caption}</figcaption>
                 </figure>
               ))}
             </div>
