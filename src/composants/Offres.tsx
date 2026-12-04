@@ -48,27 +48,27 @@ export function Offers() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         <Link
           to={`/carte/${lead.id}`}
-          className="group relative flex flex-col overflow-hidden border-4 border-ink bg-ink text-paper shadow-[8px_8px_0_#140d08] transition hover:-translate-x-[3px] hover:-translate-y-[3px] md:col-span-2 lg:col-span-1 lg:row-span-2"
+          className="group relative flex flex-col overflow-hidden border-4 border-ink bg-ink text-paper shadow-[8px_8px_0_#140d08] transition hover:-translate-x-[3px] hover:-translate-y-[3px] md:col-span-2 md:flex-row"
         >
           <span className="font-display absolute top-4 -left-1.5 z-2 border-[3px] border-ink bg-fire px-3.5 py-1.5 text-base tracking-[0.05em] text-paper uppercase">
             Le best-seller
           </span>
-          <div className="aspect-[4/3] overflow-hidden border-b-4 border-ink bg-paper-2 lg:aspect-auto lg:min-h-0 lg:flex-1">
-            <img
-              src={dishImage(lead)}
-              alt={lead.name}
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-          </div>
-          <div className="flex flex-col gap-2.5 p-5">
+          <img
+            src={dishImage(lead)}
+            alt={lead.name}
+            className="aspect-[4/3] h-auto w-full shrink-0 self-center object-cover md:w-[56%]"
+          />
+          <div className="flex flex-1 flex-col justify-center gap-2.5 p-5 md:px-6 md:py-8">
             <h3 className="font-display text-[clamp(2rem,3.5vw,3.25rem)] leading-none font-normal text-sun uppercase">
               {lead.name}
             </h3>
             <p className="text-[15px] leading-snug text-paper/90">{lead.description}</p>
-            <Prices product={lead} />
+            <span className="mt-1 inline-flex w-fit border-2 border-ink bg-sun px-3 py-1.5 leading-none text-ink">
+              <b className="prix-serre font-display text-2xl font-normal whitespace-nowrap">{formatPrice(prixCarte(lead))}</b>
+            </span>
           </div>
         </Link>
 

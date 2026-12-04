@@ -191,8 +191,8 @@ export function ProductDetail({
   if (compact) {
     return (
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <div className="relative shrink-0 bg-ink md:w-[42%]">
-          <img src={dishImage(product)} alt={product.name} className={`h-56 w-full md:h-full ${imageClasses}`} />
+        <div className="relative shrink-0 self-start bg-ink md:w-[42%]">
+          <img src={dishImage(product)} alt={product.name} className={`aspect-[4/3] w-full ${imageClasses}`} />
         </div>
         <div className="flex min-h-0 flex-1 flex-col">
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-14 pb-5 md:px-6">{contenu}</div>
@@ -214,8 +214,8 @@ export function ProductDetail({
 
   return (
     <div className="grid gap-6 md:grid-cols-[1.05fr_0.95fr]">
-      <div className="overflow-hidden border-4 border-ink bg-ink shadow-[8px_8px_0_var(--color-ink)]">
-        <img src={dishImage(product)} alt={product.name} className={`h-full min-h-64 w-full ${imageClasses}`} />
+      <div className="self-start overflow-hidden border-4 border-ink bg-ink shadow-[8px_8px_0_var(--color-ink)]">
+        <img src={dishImage(product)} alt={product.name} className={`aspect-[4/3] w-full ${imageClasses}`} />
       </div>
       <div>
         {contenu}
