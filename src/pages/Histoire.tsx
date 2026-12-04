@@ -104,16 +104,8 @@ export function StoryPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-charbon/10 bg-paper">
-        {/* Motif africain très léger (environ 12 % d'opacité). */}
-        <img
-          src="/images/pagne-rond.png"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-32 top-1/2 h-[140%] w-auto max-w-none -translate-y-1/2 opacity-[0.12]"
-        />
-
-        <div className="relative mx-auto grid max-w-7xl items-stretch gap-10 px-4 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12 md:px-8 md:py-16">
+      <section className="border-t border-ink/10 bg-paper">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-4 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12 md:px-8 md:py-16">
           {/* Gauche : plats signatures GAMAUS avec accroches. */}
           <div className="md:sticky md:top-28 md:self-start">
           <figure className="relative aspect-[3/4] overflow-hidden rounded-[1.4rem] bg-charbon shadow-carte">
