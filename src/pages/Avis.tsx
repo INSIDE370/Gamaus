@@ -86,6 +86,8 @@ export function ReviewsPage() {
           src="/images/avis-bande.jpg"
           alt="Trois amis à table : poulet braisé, riz, alloco et jus"
           className="mx-auto block h-56 w-full max-w-4xl border-4 border-ink object-cover object-[center_32%] shadow-[8px_8px_0_#140d08] md:h-64"
+          loading="lazy"
+          decoding="async"
         />
         <div className="pt-10 md:pt-12">
           <div className="mx-auto max-w-2xl text-center">

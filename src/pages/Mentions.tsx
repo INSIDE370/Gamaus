@@ -72,6 +72,8 @@ export function PrivacyPage() {
             src="/images/confidentialite.jpg"
             alt="Trois personnes en tissu wax autour d'un pousse-pousse, sur fond jaune"
             className="max-h-[34rem] w-full object-contain"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>

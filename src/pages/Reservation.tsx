@@ -1,6 +1,7 @@
 // Demande de réservation : prépare les informations avant l’appel de confirmation au restaurant.
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { ChampHoneypot, estSpamHoneypot } from "../composants/ChampHoneypot";
 import { getSpot } from "../donnees/lieux";
 import { usePageMeta } from "../outils/referencement";
 
@@ -10,6 +11,7 @@ export function ReservePage() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [people, setPeople] = useState("2");
+  const [honeypot, setHoneypot] = useState("");
 
   usePageMeta(
     "Réserver à Drancy | GAMAUS",
@@ -21,6 +23,7 @@ export function ReservePage() {
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
+    if (estSpamHoneypot(honeypot)) return;
     setSent(true);
   }
 
@@ -31,7 +34,8 @@ export function ReservePage() {
       <p className="mt-4 text-base leading-relaxed text-charbon/75">
         Date, heure, nombre de personnes. Le site ne confirme pas la table : tu appelles le restaurant, il te dit si c'est bon.
       </p>
-      <form className="mt-8 space-y-4" onSubmit={onSubmit}>
+      <form className="relative mt-8 space-y-4" onSubmit={onSubmit}>
+        <ChampHoneypot value={honeypot} onChange={setHoneypot} />
         <label className="block text-sm font-semibold">
           Date
           <input required type="date" value={date} onChange={(event) => setDate(event.target.value)} className="mt-2 w-full rounded-2xl border border-charbon/15 bg-white px-4 py-3" />

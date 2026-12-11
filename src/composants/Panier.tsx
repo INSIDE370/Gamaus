@@ -142,7 +142,7 @@ export function CartPanel({ resume = false, maquette = false }: { resume?: boole
                     <div className="flex items-center gap-3 border-2 border-ink bg-paper px-3 py-2">
                       <img
                         src={dishImage(getProduct(choisie.productId)!)}
-                        alt=""
+                        alt={getProduct(choisie.productId)!.name}
                         className="h-12 w-12 border-2 border-ink object-cover"
                       />
                       <div className="min-w-0 flex-1">

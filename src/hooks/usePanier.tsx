@@ -85,14 +85,15 @@ function readAdresse() {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [lines, setLines] = useState<CartLine[]>(readStoredLines);
-  const [restaurantId, setRestaurantId] = useState(readRestaurant);
-  // Le mode choisi est gardé, mais le sur place ne s'applique qu'aux restaurants qui l'acceptent.
-  const [modeChoisi, setFulfillment] = useState<Fulfillment>(readService);
+  // Le premier affichage est vide, identique au HTML pré-rendu. La mémoire du navigateur est lue ensuite.
+  const [pret, setPret] = useState(false);
+  const [lines, setLines] = useState<CartLine[]>([]);
+  const [restaurantId, setRestaurantId] = useState(spots[0]?.id ?? "");
+  const [modeChoisi, setFulfillment] = useState<Fulfillment>("livraison");
   const fulfillment: Fulfillment = modeChoisi === "surplace" && !accepteSurPlace(restaurantId) ? "livraison" : modeChoisi;
-  const [adresse, setAdresse] = useState(readAdresse);
+  const [adresse, setAdresse] = useState("");
   const [devis, setDevis] = useState<DevisLivraison | null>(null);
-  const [recompenseId, setRecompenseIdState] = useState<string | null>(() => localStorage.getItem(RECOMPENSE_KEY));
+  const [recompenseId, setRecompenseIdState] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [remiseCollect, setRemiseCollect] = useState(0.1);
   const [paiementEnLigne, setPaiementEnLigne] = useState<ReglagesFraisPaiement>(fraisPaiementParDefaut);
@@ -102,6 +103,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (id) localStorage.setItem(RECOMPENSE_KEY, id);
     else localStorage.removeItem(RECOMPENSE_KEY);
   }
+
+  useEffect(() => {
+    setLines(readStoredLines());
+    setRestaurantId(readRestaurant());
+    setFulfillment(readService());
+    setAdresse(readAdresse());
+    setRecompenseIdState(localStorage.getItem(RECOMPENSE_KEY));
+    setPret(true);
+  }, []);
 
   useEffect(() => {
     const controleur = new AbortController();
@@ -124,21 +134,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Chaque évolution du panier est enregistrée pour la prochaine visite.
+    if (!pret) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
-  }, [lines]);
+  }, [lines, pret]);
 
   useEffect(() => {
+    if (!pret) return;
     localStorage.setItem(SERVICE_KEY, modeChoisi);
-  }, [modeChoisi]);
+  }, [modeChoisi, pret]);
 
   useEffect(() => {
-    if (restaurantId) localStorage.setItem(RESTAURANT_KEY, restaurantId);
-  }, [restaurantId]);
+    if (!pret || !restaurantId) return;
+    localStorage.setItem(RESTAURANT_KEY, restaurantId);
+  }, [restaurantId, pret]);
 
   useEffect(() => {
+    if (!pret) return;
     localStorage.setItem(ADRESSE_KEY, adresse);
-  }, [adresse]);
+  }, [adresse, pret]);
 
   useEffect(() => {
     if (fulfillment !== "livraison" || adresse.trim().length < 8 || !restaurantId) {

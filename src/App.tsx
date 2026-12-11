@@ -1,6 +1,7 @@
 // Assemble les contextes globaux et les routes du site GAMAUS.
 // Les pages publiques partagent ainsi le catalogue, le panier et la fidélité.
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import type { ReactNode } from "react";
 import { Layout } from "./composants/Cadre";
 import { CatalogueProvider } from "./hooks/useCarte";
 import { CartProvider } from "./hooks/usePanier";
@@ -46,43 +47,54 @@ function NotFound() {
   );
 }
 
+export function Fournisseurs({ children }: { children: ReactNode }) {
+  return (
+    <CatalogueProvider>
+      <CartProvider>
+        <LoyaltyProvider>
+          <ProductSheetProvider>{children}</ProductSheetProvider>
+        </LoyaltyProvider>
+      </CartProvider>
+    </CatalogueProvider>
+  );
+}
+
+export function RoutesSite() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/carte" element={<MenuPage />} />
+        <Route path="/carte/:id" element={<ProductPage />} />
+        <Route path="/panier" element={<CartPage />} />
+        <Route path="/commander" element={<OrderPage />} />
+        <Route path="/paiement/succes" element={<PaymentSuccessPage />} />
+        <Route path="/paiement/annulation" element={<PaymentCancelPage />} />
+        <Route path="/facture/:cle" element={<InvoicePage />} />
+        <Route path="/suivi/:cle" element={<InvoicePage />} />
+        <Route path="/fidelite" element={<LoyaltyPage />} />
+        <Route path="/notre-histoire" element={<StoryPage />} />
+        <Route path="/restaurants" element={<RestaurantsPage />} />
+        <Route path="/restaurants/drancy/reserver" element={<ReservePage />} />
+        <Route path="/restaurants/:id" element={<RestaurantPage />} />
+        <Route path="/avis" element={<ReviewsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/mentions-legales" element={<MentionsPage />} />
+        <Route path="/confidentialite" element={<PrivacyPage />} />
+        <Route path="/conditions-generales" element={<ConditionsPage />} />
+        <Route path="/cookies" element={<CookiesPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
-    /* Les fournisseurs englobent le routeur pour rester disponibles sur toutes les pages. */
-    <CatalogueProvider>
-    <CartProvider>
-      <LoyaltyProvider>
-      <ProductSheetProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/carte" element={<MenuPage />} />
-              <Route path="/carte/:id" element={<ProductPage />} />
-              <Route path="/panier" element={<CartPage />} />
-              <Route path="/commander" element={<OrderPage />} />
-              <Route path="/paiement/succes" element={<PaymentSuccessPage />} />
-              <Route path="/paiement/annulation" element={<PaymentCancelPage />} />
-              <Route path="/facture/:cle" element={<InvoicePage />} />
-              <Route path="/suivi/:cle" element={<InvoicePage />} />
-              <Route path="/fidelite" element={<LoyaltyPage />} />
-              <Route path="/notre-histoire" element={<StoryPage />} />
-              <Route path="/restaurants" element={<RestaurantsPage />} />
-              <Route path="/restaurants/drancy/reserver" element={<ReservePage />} />
-              <Route path="/restaurants/:id" element={<RestaurantPage />} />
-              <Route path="/avis" element={<ReviewsPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/mentions-legales" element={<MentionsPage />} />
-              <Route path="/confidentialite" element={<PrivacyPage />} />
-              <Route path="/conditions-generales" element={<ConditionsPage />} />
-              <Route path="/cookies" element={<CookiesPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </ProductSheetProvider>
-      </LoyaltyProvider>
-    </CartProvider>
-    </CatalogueProvider>
+    <Fournisseurs>
+      <BrowserRouter>
+        <RoutesSite />
+      </BrowserRouter>
+    </Fournisseurs>
   );
 }

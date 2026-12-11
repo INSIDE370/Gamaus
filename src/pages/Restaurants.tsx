@@ -1,9 +1,10 @@
 // Pages des restaurants : affiche les adresses, horaires et informations propres à chaque établissement.
 import { Link, useParams } from "react-router-dom";
 import { Button } from "../composants/Bouton";
-import { accepteSurPlace, getSpot, spots } from "../donnees/lieux";
+import { accepteSurPlace, getSpot, spots, type Spot } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";
-import { getOpeningStatus, resumeHoraires } from "../outils/horaires";
+import { useOuverture } from "../hooks/useOuverture";
+import { resumeHoraires } from "../outils/horaires";
 import { usePageMeta } from "../outils/referencement";
 
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -20,12 +21,23 @@ function SpotCity({ city }: { city: string }) {
   );
 }
 
+function StatutSalle({ spot }: { spot: Spot }) {
+  const status = useOuverture(spot.hours);
+  const texte = status
+    ? `${status.open ? "Ouvert" : "Fermé"} · ${status.detail.replace(", heure de France", "").toLowerCase()}`
+    : resumeHoraires(spot.hours);
+  return (
+    <span className="pill-status absolute top-3.5 right-3.5">
+      <span className={`dot ${status?.open ? "on" : ""}`} aria-hidden="true" />
+      <span>{texte}</span>
+    </span>
+  );
+}
+
 export function RestaurantCards() {
-  const maintenant = new Date();
   return (
     <ul className="grid gap-7 lg:grid-cols-2">
       {spots.map((spot) => {
-        const status = getOpeningStatus(maintenant, spot.hours);
         return (
           <li key={spot.id}>
             <article className="grid h-full grid-rows-[220px_auto] border-4 border-ink bg-paper shadow-[8px_8px_0_var(--color-ink)] md:grid-rows-[280px_auto]">
@@ -34,12 +46,7 @@ export function RestaurantCards() {
                 <h3 className="absolute bottom-3.5 left-[18px] font-display text-[clamp(40px,5vw,66px)] leading-[0.9] font-normal text-paper uppercase [text-shadow:3px_3px_0_var(--color-ink)]">
                   <SpotCity city={spot.city} />
                 </h3>
-                <span className="pill-status absolute top-3.5 right-3.5">
-                  <span className={`dot ${status.open ? "on" : ""}`} aria-hidden="true" />
-                  <span>
-                    {status.open ? "Ouvert" : "Fermé"} · {status.detail.replace(", heure de France", "").toLowerCase()}
-                  </span>
-                </span>
+                <StatutSalle spot={spot} />
               </div>
               <div className="grid gap-x-6 gap-y-4 px-6 pt-[22px] pb-[26px] sm:grid-cols-2">
                 <div>

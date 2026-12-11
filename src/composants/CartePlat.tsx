@@ -61,7 +61,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
         <button type="button" className="shrink-0 cursor-pointer overflow-hidden border-2 border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun" onClick={choisir} aria-label={`Voir ${product.name}`}>
           <img
             src={dishImage(product)}
-            alt=""
+            alt={product.name}
             loading="lazy"
             decoding="async"
             className={`h-16 w-16 object-cover transition duration-500 group-hover:scale-105 sm:h-20 sm:w-20 ${boisson ? "bg-paper object-contain p-2" : ""}`}
@@ -94,7 +94,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
         <div className="relative aspect-[4/5] overflow-hidden border-b-2 border-ink bg-paper-2 sm:aspect-[5/6]">
           <img
             src={dishImage(product)}
-            alt=""
+            alt={product.name}
             loading="lazy"
             decoding="async"
             className={`h-full w-full transition duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${boisson ? "bg-paper object-contain p-8" : "object-cover"}`}

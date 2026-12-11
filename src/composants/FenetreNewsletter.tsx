@@ -1,11 +1,13 @@
 /** Fenêtre d’inscription à la newsletter, ouverte automatiquement ou à la demande. */
 import { useEffect, useId, useState, type FormEvent } from "react";
+import { ChampHoneypot, estSpamHoneypot } from "./ChampHoneypot";
 import { useLoyalty } from "../hooks/useFidelite";
 
 export function NewsletterPopup() {
   const { newsletterRequest, newsletterDismissed, dismissNewsletter, subscribe } = useLoyalty();
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const titleId = useId();
 
   useEffect(() => {
@@ -33,6 +35,10 @@ export function NewsletterPopup() {
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
+    if (estSpamHoneypot(honeypot)) {
+      setOpen(false);
+      return;
+    }
     subscribe(email);
     setOpen(false);
   }
@@ -60,7 +66,8 @@ export function NewsletterPopup() {
         <p className="mt-3 text-sm leading-relaxed text-charbon/75">
           Inscris-toi à la newsletter et reçois nos offres exclusives, promotions et nouveautés en avant-première.
         </p>
-        <form className="mt-5" onSubmit={onSubmit}>
+        <form className="relative mt-5" onSubmit={onSubmit}>
+          <ChampHoneypot value={honeypot} onChange={setHoneypot} />
           <label className="block text-sm font-semibold" htmlFor="newsletter-email">
             E-mail
             <input

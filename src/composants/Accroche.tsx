@@ -3,11 +3,25 @@ import { useNavigate } from "react-router-dom";
 import { getProduct } from "../donnees/plats";
 import { spots } from "../donnees/lieux";
 import { restaurant } from "../donnees/restaurant";
-import { getOpeningStatus } from "../outils/horaires";
+import { resumeHoraires } from "../outils/horaires";
+import { useOuverture } from "../hooks/useOuverture";
+import type { Spot } from "../donnees/lieux";
 import { formatPrice } from "../outils/prix";
 import { useProductSheet } from "../hooks/useFichePlat";
 import { useCart } from "../hooks/usePanier";
 import { Button } from "./Bouton";
+
+function StatutAdresse({ spot }: { spot: Spot }) {
+  const status = useOuverture(spot.hours);
+  const short = spot.city.split("-")[0] ?? spot.city;
+  return (
+    <span className="pill-status">
+      <span className={`dot ${status?.open ? "on" : ""}`} aria-hidden="true" />
+      <b>{short}</b>
+      <span className="font-normal opacity-80">{status ? status.detail : resumeHoraires(spot.hours)}</span>
+    </span>
+  );
+}
 
 export function Hero() {
   const poulet = getProduct("poulet-entier");
@@ -53,24 +67,13 @@ export function Hero() {
             </span>
           </h1>
           <p className="mt-5 max-w-[30ch] text-lg font-semibold md:text-[22px]">{restaurant.promise}</p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8">
             <Button href="/carte">Commander maintenant</Button>
-            <Button href="/carte" variant="ghost">
-              Voir les plats
-            </Button>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            {spots.map((spot) => {
-              const status = getOpeningStatus(new Date(), spot.hours);
-              const short = spot.city.split("-")[0] ?? spot.city;
-              return (
-                <span key={spot.id} className="pill-status">
-                  <span className={`dot ${status.open ? "on" : ""}`} aria-hidden="true" />
-                  <b>{short}</b>
-                  <span className="font-normal opacity-80">{status.detail}</span>
-                </span>
-              );
-            })}
+            {spots.map((spot) => (
+              <StatutAdresse key={spot.id} spot={spot} />
+            ))}
           </div>
         </div>
 

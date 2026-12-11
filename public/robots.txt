@@ -6,5 +6,6 @@ Disallow: /paiement
 Disallow: /facture
 Disallow: /suivi
 Disallow: /api/
+Disallow: /application.html
 
 Sitemap: https://gamaus.fr/sitemap.xml

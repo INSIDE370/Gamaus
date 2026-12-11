@@ -1,6 +1,7 @@
 // Tunnel de commande : collecte le service, les coordonnées, le créneau et le moyen de paiement.
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ChampHoneypot, estSpamHoneypot } from "../composants/ChampHoneypot";
 import { CartPanel } from "../composants/Panier";
 import { ServiceMode } from "../composants/ModeService";
 import { ServiceDetails } from "../composants/ParcoursService";
@@ -54,6 +55,7 @@ export function OrderPage() {
   const [telephone, setTelephone] = useState("");
   const [date, setDate] = useState("");
   const [heure, setHeure] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [envoi, setEnvoi] = useState(false);
   const [paiement, setPaiement] = useState(false);
   const [message, setMessage] = useState("");
@@ -101,7 +103,7 @@ export function OrderPage() {
 
   async function envoyer(event: FormEvent) {
     event.preventDefault();
-    if (count === 0 || envoi || !spot || bloque) return;
+    if (count === 0 || envoi || !spot || bloque || estSpamHoneypot(honeypot)) return;
     // Le paiement en espèces crée immédiatement la commande et son suivi.
     setEnvoi(true);
     setMessage("");
@@ -143,7 +145,7 @@ export function OrderPage() {
   }
 
   async function payer() {
-    if (count === 0 || paiement || envoi || !spot || bloque) return;
+    if (count === 0 || paiement || envoi || !spot || bloque || estSpamHoneypot(honeypot)) return;
     // Le serveur prépare la session Stripe puis le navigateur prend le relais.
     setPaiement(true);
     setMessage("");
@@ -195,7 +197,8 @@ export function OrderPage() {
       </div>
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
-        <form className="space-y-4" onSubmit={envoyer}>
+        <form className="relative space-y-4" onSubmit={envoyer}>
+          <ChampHoneypot value={honeypot} onChange={setHoneypot} />
           <Etape numero={1} titre="Mode de commande">
             <ServiceMode />
           </Etape>
@@ -208,11 +211,11 @@ export function OrderPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm font-semibold sm:col-span-2">
                 Nom
-                <input required value={nom} onChange={(event) => setNom(event.target.value)} className="mt-2 w-full border-2 border-ink bg-paper px-4 py-3" />
+                <input required minLength={2} maxLength={80} value={nom} onChange={(event) => setNom(event.target.value)} className="mt-2 w-full border-2 border-ink bg-paper px-4 py-3" />
               </label>
               <label className="block text-sm font-semibold sm:col-span-2">
                 Téléphone
-                <input required type="tel" autoComplete="tel" value={telephone} onChange={(event) => setTelephone(event.target.value)} className="mt-2 w-full border-2 border-ink bg-paper px-4 py-3" />
+                <input required type="tel" autoComplete="tel" inputMode="tel" minLength={10} maxLength={20} pattern="[0-9 +().-]{10,20}" value={telephone} onChange={(event) => setTelephone(event.target.value)} className="mt-2 w-full border-2 border-ink bg-paper px-4 py-3" />
               </label>
             </div>
           </Etape>

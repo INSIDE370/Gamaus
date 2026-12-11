@@ -89,6 +89,7 @@ export function StoryPage() {
           src="/images/afrique/histoire-hero.jpg"
           alt="Trois femmes en boubous et bijoux d'or"
           className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-charbon/80 via-charbon/25 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-charbon/45 via-transparent to-transparent" />
@@ -113,6 +114,7 @@ export function StoryPage() {
               src="/images/plats-signature.jpg"
               alt="Riz rouge, poulet braisé et plantains dorés servis sur une assiette GAMAUS"
               className="absolute inset-0 h-full w-full object-cover object-center"
+              loading="lazy"
               width={768}
               height={1024}
               decoding="async"

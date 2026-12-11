@@ -93,8 +93,8 @@ export function Footer({ padForBar: _padForBar = false }: { padForBar?: boolean 
             </div>
           </div>
 
-          <div className="mt-[18px] flex flex-wrap justify-between gap-3 border-t border-paper/20 pt-[18px] text-[13px] text-paper/60">
-            <span>© {year} GAMAUS</span>
+          <div className="mt-[18px] flex flex-wrap justify-between gap-3 border-t border-paper/20 pt-[18px] text-[13px] text-paper/90">
+            <span suppressHydrationWarning>© {year} GAMAUS</span>
             <span className="flex flex-wrap gap-x-2">
               <Link to="/mentions-legales" className={lien}>
                 Mentions légales

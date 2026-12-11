@@ -26,7 +26,7 @@ export function CartItem({ line }: { line: CartLine }) {
     <article className="grid grid-cols-[4.5rem_1fr_auto] gap-3 border-b-2 border-ink/20 py-4">
       <img
         src={dishImage(product)}
-        alt=""
+        alt={product.name}
         className={`h-[4.5rem] w-[4.5rem] border-2 border-ink ${product.category === "boissons" ? "bg-paper object-contain p-1" : "object-cover"}`}
       />
       <div>

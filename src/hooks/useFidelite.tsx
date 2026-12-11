@@ -66,9 +66,10 @@ export function LoyaltyProvider({ children }: { children: ReactNode }) {
     recompenses: programmeParDefaut.recompenses.map((item) => ({ ...item })),
   });
   const [compte, setCompte] = useState<CompteClient | null>(null);
-  const [telephone, setTelephone] = useState(() => localStorage.getItem(TELEPHONE_KEY) ?? "");
-  const [newsletterDismissed, setNewsletterDismissed] = useState(() => localStorage.getItem(NEWSLETTER_KEY) === "dismissed");
+  const [telephone, setTelephone] = useState("");
+  const [newsletterDismissed, setNewsletterDismissed] = useState(false);
   const [newsletterRequest, setNewsletterRequest] = useState(0);
+  const [memoireLue, setMemoireLue] = useState(false);
 
   const charger = useCallback(async (tel = telephone) => {
     const query = tel ? `?telephone=${encodeURIComponent(tel)}` : "";
@@ -86,8 +87,15 @@ export function LoyaltyProvider({ children }: { children: ReactNode }) {
   }, [telephone]);
 
   useEffect(() => {
+    setTelephone(localStorage.getItem(TELEPHONE_KEY) ?? "");
+    setNewsletterDismissed(localStorage.getItem(NEWSLETTER_KEY) === "dismissed");
+    setMemoireLue(true);
+  }, []);
+
+  useEffect(() => {
+    if (!memoireLue) return;
     void charger();
-  }, [charger]);
+  }, [charger, memoireLue]);
 
   const poster = useCallback(async (corps: Record<string, unknown>) => {
     const reponse = await fetch("/api/fidelite", {
